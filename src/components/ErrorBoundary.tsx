@@ -48,7 +48,7 @@ class ErrorBoundary extends Component<Props, State> {
               <div className="flex flex-wrap gap-4 justify-center pt-4">
                 <button
                   onClick={() => window.location.reload()}
-                  className="cta-button inline-block bg-white text-dark font-sans font-semibold py-4 px-8 rounded-full hover:bg-[#FBFAF1] active:scale-[0.99] transition-all shadow-md cursor-pointer"
+                  className="cta-button inline-block bg-white text-dark font-sans font-semibold py-4 px-8 rounded-full hover:bg-[#FFFFFF] active:scale-[0.99] transition-all shadow-md cursor-pointer"
                 >
                   Reload Page
                 </button>

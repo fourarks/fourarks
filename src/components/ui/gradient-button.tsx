@@ -18,8 +18,8 @@ const gradientButtonVariants = cva(
     variants: {
       variant: {
         chocolate: "gradient-button-chocolate text-white",
-        ivory: "gradient-button-ivory text-[#2D140A]",
-        white: "gradient-button-white text-[#2D140A]",
+        ivory: "gradient-button-ivory text-[#0E0E0E]",
+        white: "gradient-button-white text-[#0E0E0E]",
         default: "gradient-button-chocolate text-white",
         variant: "gradient-button-variant text-white",
       },

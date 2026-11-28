@@ -6,7 +6,7 @@ import SEO from '../components/SEO'
 import { RoleCard, type Role } from '../components/careers/RoleCard'
 import { ApplicationForm } from '../components/careers/ApplicationForm'
 import { InfoPanel } from '../components/careers/InfoPanel'
-import { BeamsBackground } from '../components/ui/beams-background'
+import PageHero from '../components/site/PageHero'
 
 
 // Local word-by-word RevealText animation component
@@ -48,7 +48,7 @@ const RevealText: React.FC<{ text: string; className?: string }> = ({ text, clas
             key={idx}
             variants={wordVariants}
             style={{ display: 'inline-block', marginRight: '0.25em' }}
-            className={isItalic ? "italic font-normal text-[#B97A4B]" : ""}
+            className={isItalic ? "italic font-normal text-[#FF4D1F]" : ""}
           >
             {word}
           </motion.span>
@@ -83,7 +83,7 @@ const AnimatedCounter: React.FC<{ value: number; suffix?: string }> = ({ value, 
   }, [isInView, value])
 
   return (
-    <span ref={ref} className="font-sans font-black text-4xl sm:text-5xl text-[#B97A4B] tracking-tight">
+    <span ref={ref} className="font-sans font-black text-4xl sm:text-5xl text-[#FF4D1F] tracking-tight">
       {typeof displayValue === 'number' ? displayValue.toLocaleString() : displayValue}{suffix}
     </span>
   )
@@ -256,64 +256,42 @@ export default function CareersPage() {
   }
 
   return (
-    <div className="relative overflow-x-hidden bg-bg text-dark selection:bg-[#B97A4B] selection:text-bg min-h-screen">
+    <div className="overflow-x-hidden min-h-screen">
       <SEO
-        title="Careers — Join 4ARKS"
+        title="Careers — Remote Roles"
         description="Join 4ARKS. Build custom AI software, React applications, and workflow automations that replace generic SaaS platforms. Work remote, ship fast, own your code."
       />
 
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━
           SECTION 1: HERO
           ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <BeamsBackground className="relative min-h-[85vh] w-full text-bg flex flex-col justify-center py-20 px-6 sm:px-12 md:px-24 overflow-hidden pt-28">
-        <div className="relative z-10 max-w-container mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          <div className="md:col-span-8 flex flex-col items-start text-left space-y-6 sm:space-y-8">
-            {/* Label Chip */}
-            <span className="text-label text-[#B97A4B] font-extrabold tracking-widest text-xs uppercase bg-[#B97A4B]/10 px-4 py-2 rounded-full">
-              Careers &middot; We're Hiring
-            </span>
-
-            {/* H1 word-reveal animation */}
-            <h1 className="font-sans font-black text-5xl sm:text-6xl md:text-7xl leading-[1.08] tracking-tighter text-white max-w-[800px]">
-              <RevealText text="Build the future of business software with us." />
-            </h1>
-
-            {/* Body copy */}
-            <p className="text-[#FBFAF1]/70 font-sans text-base sm:text-lg leading-relaxed max-w-[540px]">
-              We don't configure tools for clients. We build the real thing. If you want to work on custom AI systems, production React apps, and automation stacks that actually replace SaaS &mdash; you're in the right place. We're a small team that ships fast, works remote, and obsesses over quality.
-            </p>
-
-            {/* Stats */}
-            <div className="flex gap-12 sm:gap-16 pt-4">
-              <div className="flex flex-col items-start">
-                <AnimatedCounter value={6} />
-                <span className="text-xs text-[#FBFAF1]/60 font-sans tracking-wide uppercase font-semibold mt-1">Open Roles</span>
-              </div>
-              <div className="flex flex-col items-start">
-                <AnimatedCounter value={100} suffix="%" />
-                <span className="text-xs text-[#FBFAF1]/60 font-sans tracking-wide uppercase font-semibold mt-1">Remote-first</span>
-              </div>
-            </div>
-
-            {/* Scroll CTA */}
-            <button 
-              onClick={handleScrollToOpenings}
-              className="group inline-flex items-center gap-2 text-white hover:text-[#B97A4B] font-sans font-bold text-sm tracking-wide pt-6 transition-colors duration-300 cursor-pointer"
-            >
-              See Open Roles <span className="group-hover:translate-y-1 transition-transform duration-300">&darr;</span>
-            </button>
+      <PageHero
+        pill="Careers · We’re Hiring"
+        title="Build the Future of"
+        fade="Business Software With Us."
+        lead="We don’t configure tools for clients. We build the real thing. If you want to work on custom AI systems, production React apps, and automation stacks that actually replace SaaS — you’re in the right place. A small team that ships fast, works remote, and obsesses over quality."
+        actions={<button onClick={handleScrollToOpenings} className="fa-btn fa-btn-dark">See open roles ↓</button>}
+      >
+        <div className="mt-10 flex justify-center gap-3">
+          <div className="fa-card !bg-white/70 backdrop-blur px-6 py-4 text-left">
+            <p className="font-display text-[32px] tracking-[-0.04em] leading-none text-dark">{rolesData.length}</p>
+            <p className="text-[11px] text-dark/50 mt-1">Open roles</p>
+          </div>
+          <div className="fa-card !bg-white/70 backdrop-blur px-6 py-4 text-left">
+            <p className="font-display text-[32px] tracking-[-0.04em] leading-none text-dark">Remote</p>
+            <p className="text-[11px] text-dark/50 mt-1">Work from anywhere</p>
           </div>
         </div>
-      </BeamsBackground>
+      </PageHero>
 
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━
           SECTION 2: WHY JOIN 4ARKS
           ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section className="bg-bg text-dark py-24 sm:py-32 px-6 sm:px-12 md:px-24 border-t border-dark/5">
+      <section className="text-dark py-24 sm:py-32 px-5 sm:px-12 md:px-24">
         <div className="max-w-container mx-auto w-full">
           <SectionReveal className="text-center md:text-left mb-16 sm:mb-20 space-y-4">
-            <span className="text-label text-[#B97A4B] font-bold">Why 4ARKS</span>
-            <h2 className="text-3xl sm:text-5xl font-sans font-black tracking-tight leading-tight max-w-[600px]">
+            <span className="fa-pill">Why 4ARKS</span>
+            <h2 className="fa-h2 text-dark max-w-[700px]">
               Work that ships. <br />
               Team that cares.
             </h2>
@@ -322,38 +300,38 @@ export default function CareersPage() {
           {/* Staggered cards */}
           <SectionReveal staggerChildren className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {/* Card 1 */}
-            <div className="bg-white border border-dark/10 p-8 sm:p-10 rounded-2xl text-left flex flex-col justify-start gap-4">
+            <div className="bg-white border border-dark/[0.06] p-8 sm:p-10 rounded-[24px] shadow-[0_12px_32px_-12px_rgba(14,14,14,0.08)] text-left flex flex-col justify-start gap-4">
               <span className="text-3xl select-none">🔑</span>
-              <h3 className="font-sans font-black text-xl text-dark">You own your work</h3>
-              <p className="font-sans text-[15px] leading-relaxed text-[#2D140A]/80">
+              <h3 className="font-display font-medium text-[20px] tracking-[-0.02em] text-dark">You own your work</h3>
+              <p className="font-sans text-[15px] leading-relaxed text-[#0E0E0E]/80">
                 Every project you work on goes live and replaces something a client was paying &#8377;50K+/year for. Your code is in production. Your design is on a live site. No internal tools that nobody uses.
               </p>
             </div>
 
             {/* Card 2 */}
-            <div className="bg-white border border-dark/10 p-8 sm:p-10 rounded-2xl text-left flex flex-col justify-start gap-4">
+            <div className="bg-white border border-dark/[0.06] p-8 sm:p-10 rounded-[24px] shadow-[0_12px_32px_-12px_rgba(14,14,14,0.08)] text-left flex flex-col justify-start gap-4">
               <span className="text-3xl select-none">🌍</span>
-              <h3 className="font-sans font-black text-xl text-dark">Work from anywhere</h3>
-              <p className="font-sans text-[15px] leading-relaxed text-[#2D140A]/80">
+              <h3 className="font-display font-medium text-[20px] tracking-[-0.02em] text-dark">Work from anywhere</h3>
+              <p className="font-sans text-[15px] leading-relaxed text-[#0E0E0E]/80">
                 No office, no fixed hours, no location requirement. We care about output, not where you're sitting. We communicate async-first with clear specs and fast reviews.
               </p>
             </div>
 
             {/* Card 3 */}
-            <div className="bg-white border border-dark/10 p-8 sm:p-10 rounded-2xl text-left flex flex-col justify-start gap-4">
+            <div className="bg-white border border-dark/[0.06] p-8 sm:p-10 rounded-[24px] shadow-[0_12px_32px_-12px_rgba(14,14,14,0.08)] text-left flex flex-col justify-start gap-4">
               <span className="text-3xl select-none">🚀</span>
-              <h3 className="font-sans font-black text-xl text-dark">Learn across disciplines</h3>
-              <p className="font-sans text-[15px] leading-relaxed text-[#2D140A]/80">
+              <h3 className="font-display font-medium text-[20px] tracking-[-0.02em] text-dark">Learn across disciplines</h3>
+              <p className="font-sans text-[15px] leading-relaxed text-[#0E0E0E]/80">
                 A small team means you see everything &mdash; client conversations, architecture decisions, design reviews, deployment. You'll learn more in 6 months here than 2 years at a large company.
               </p>
             </div>
 
             {/* Card 4 */}
-            <div className="bg-white border border-dark/10 p-8 sm:p-10 rounded-2xl text-left flex flex-col justify-start gap-4">
+            <div className="bg-white border border-dark/[0.06] p-8 sm:p-10 rounded-[24px] shadow-[0_12px_32px_-12px_rgba(14,14,14,0.08)] text-left flex flex-col justify-start gap-4">
               <span className="text-3xl select-none">💸</span>
-              <h3 className="font-sans font-black text-xl text-dark">Fair pay, no games</h3>
-              <p className="font-sans text-[15px] leading-relaxed text-[#2D140A]/80">
-                We offer competitive salaries based on skill and output, not seniority or location. Performance reviews every 6 months. Equity discussions for long-term contributors.
+              <h3 className="font-display font-medium text-[20px] tracking-[-0.02em] text-dark">Fair pay, no games</h3>
+              <p className="font-sans text-[15px] leading-relaxed text-[#0E0E0E]/80">
+                We offer competitive salaries based on skill and output, not seniority or location. Regular performance reviews and a clear path to grow with the team.
               </p>
             </div>
           </SectionReveal>
@@ -363,12 +341,12 @@ export default function CareersPage() {
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━
           SECTION 3: OPEN ROLES
           ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section id="open-positions-section" className="bg-[#F0EFE6] text-dark py-24 sm:py-32 px-6 sm:px-12 md:px-24 border-t border-dark/5">
+      <section id="open-positions-section" className="text-dark py-16 sm:py-24 px-5 sm:px-12 md:px-24 scroll-mt-24">
         <div className="max-w-container mx-auto w-full">
           <SectionReveal className="text-center md:text-left mb-16 sm:mb-20 space-y-4">
-            <span className="text-label text-[#B97A4B] font-bold">Open Positions</span>
-            <h2 className="text-3xl sm:text-5xl font-sans font-black tracking-tight leading-tight max-w-[600px]">
-              6 roles. All remote. <br />
+            <span className="fa-pill">Open Positions</span>
+            <h2 className="fa-h2 text-dark max-w-[700px]">
+              {rolesData.length} roles. All remote. <br />
               Apply today.
             </h2>
           </SectionReveal>
@@ -386,15 +364,29 @@ export default function CareersPage() {
         </div>
       </section>
 
+      {/* Internship programme (website plan) */}
+      <section className="px-4 sm:px-12 md:px-24 pb-8">
+        <div className="max-w-[1200px] mx-auto fa-card-dark p-8 md:p-12 grid md:grid-cols-[1.2fr_1fr] gap-8 items-center">
+          <div>
+            <span className="fa-pill fa-pill-dark">Internships</span>
+            <h2 className="fa-h2 text-white mt-5 !text-[clamp(30px,4vw,48px)]">Internship Programme<br /><span className="fa-fade-dark">with a PPO.</span></h2>
+            <p className="mt-4 text-[15px] text-white/60 max-w-[460px]">Students and freshers work on real client software and products. Strong interns are offered a pre-placement offer (PPO) to join full-time.</p>
+          </div>
+          <div className="flex md:justify-end">
+            <button onClick={() => handleApply('internship')} className="fa-btn fa-btn-accent">Apply for an internship</button>
+          </div>
+        </div>
+      </section>
+
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━
           SECTION 4: APPLICATION FORM
           ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section id="application-form-section" className="bg-dark text-bg py-24 sm:py-32 px-6 sm:px-12 md:px-24">
+      <section id="application-form-section" className="text-dark py-16 sm:py-24 px-4 sm:px-12 md:px-24 scroll-mt-24">
         <div className="max-w-container mx-auto w-full">
           {/* Header */}
           <div className="text-left mb-16 sm:mb-20 space-y-4">
-            <span className="text-label text-[#B97A4B] font-bold">Apply Now</span>
-            <h2 className="text-3xl sm:text-5xl font-sans font-black tracking-tight leading-tight max-w-[600px] text-white">
+            <span className="fa-pill">Apply Now</span>
+            <h2 className="fa-h2 text-dark max-w-[700px]">
               Drop your details. <br />
               We'll get back within <br />
               48 hours.
@@ -404,7 +396,7 @@ export default function CareersPage() {
           {/* Form and info panel layout */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 sm:gap-16 items-start">
             {/* Form Column (55%) */}
-            <div className="lg:col-span-7 w-full">
+            <div className="lg:col-span-7 w-full fa-card p-6 sm:p-10">
               <ApplicationForm 
                 selectedRole={selectedRole}
                 onClearSelectedRole={() => setSelectedRole('')}
@@ -422,18 +414,18 @@ export default function CareersPage() {
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━
           SECTION 5: NO OPENINGS YET?
           ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section className="bg-[#F0EFE6] text-dark py-24 sm:py-28 px-6 sm:px-12 md:px-24 text-center border-t border-dark/5">
-        <div className="max-w-3xl mx-auto space-y-6">
-          <h2 className="text-2xl sm:text-4xl font-sans font-black tracking-tight text-[#2D140A]">
+      <section className="text-dark py-16 sm:py-24 px-4 sm:px-12 md:px-24 text-center">
+        <div className="max-w-[1200px] mx-auto space-y-6 fa-card-dark px-6 py-16 sm:py-20">
+          <h2 className="fa-h2 text-white">
             Don't see your role?
           </h2>
-          <p className="font-sans text-base sm:text-lg leading-relaxed text-[#2D140A]/80 max-w-[680px] mx-auto">
+          <p className="text-[16px] leading-relaxed text-white/55 max-w-[620px] mx-auto">
             We hire for attitude and skill, not just open slots. If you're exceptional at what you do and want to be part of a team building real AI products &mdash; send us an open application anyway. We review all of them.
           </p>
           <div className="pt-4 flex justify-center">
             <button
               onClick={() => handleApply('other')}
-              className="cta-button cta-button-orange px-10 py-4.5 font-sans font-bold text-base cursor-pointer select-none"
+              className="fa-btn fa-btn-accent"
             >
               Send Open Application &rarr;
             </button>

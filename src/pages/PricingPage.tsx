@@ -1,559 +1,255 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { HelpCircle, ChevronDown, Check, Info, Shield, Server, FileText, Users, Zap, Award } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { ArrowRight, Check, RotateCcw } from 'lucide-react';
 import SEO from '../components/SEO';
-import { BeamsBackground } from '../components/ui/beams-background';
-import GradientButton from '../components/ui/button-1';
+import PageHero from '../components/site/PageHero';
+import ContactBlock from '../components/site/ContactBlock';
+import { Reveal, SectionHeader, FAQSection } from '../components/site/primitives';
+import { businessProducts } from '../data/products';
 
-// Scroll reveal animation wrapper
-const SectionReveal: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = "" }) => {
+type Tab = 'apps' | 'custom' | 'growth';
+const tabs: { id: Tab; label: string; model: string }[] = [
+  { id: 'apps', label: 'Apps', model: 'Setup fee + monthly plan' },
+  { id: 'custom', label: 'Custom', model: 'Project fee + yearly care plan' },
+  { id: 'growth', label: 'Growth', model: 'Monthly retainer' },
+];
+
+// Prices stay "shared in demo" until the Finance & Pricing sheet is final (website plan).
+const appIncludes = ['Free demo & setup', 'Hosted & maintained by us', 'WhatsApp alerts', 'Team training', 'Support & updates'];
+
+const carePlans = [
+  { name: 'Basic', items: ['Bug fixes', 'Hosting and uptime monitoring', 'Security updates'] },
+  { name: 'Standard', items: ['Everything in Basic', 'Small changes each month', 'AI and API cost monitoring'], highlight: true },
+  { name: 'Priority', items: ['Everything in Standard', 'Faster response times', 'New features on a planned roadmap'] },
+];
+
+// TODO: confirm package contents and minimum term.
+const growthPackages = [
+  { name: 'Starter', body: 'Get found locally.', items: ['Google Business Profile', 'Local SEO', 'Monthly ranking report'] },
+  { name: 'Growth', body: 'Be seen every week.', items: ['Everything in Starter', 'Social media content calendar', 'Posts, reels and captions', 'AI-search (GEO) visibility'], highlight: true },
+  { name: 'Full', body: 'Bring in leads you can track.', items: ['Everything in Growth', 'Google and Meta ads', 'Landing pages', 'Lead tracking into your CRM'] },
+];
+
+const faqs = [
+  { q: 'Why don’t you show every price on the website?', a: 'Some prices depend on your team size and setup. Where a price isn’t fixed yet, we share it in the demo — clearly, before you commit.' },
+  { q: 'What does the payment structure look like?', a: 'Apps: a one-time setup fee, then a monthly or yearly plan. Custom: usually 50% upfront and 50% on delivery, or three milestones for larger projects. Growth: billed monthly.' },
+  { q: 'Is GST included?', a: 'Prices are quoted before GST. GST is added as applicable and shown on every invoice.' },
+  { q: 'Are there running costs for custom software?', a: 'Yes. Hosting and AI API usage are real costs, billed to your accounts. A yearly care plan covers maintenance and support.' },
+  { q: 'Can I start on an app and move to custom later?', a: 'Yes. Many businesses start on an app and move to custom software when their process outgrows it.' },
+  { q: 'Do you offer refunds?', a: 'Yes, under the terms in our refund and cancellation policy.' },
+];
+
+/* ── "Which one is right for me?" — 3-question picker ── */
+const questions = [
+  { q: 'What do you need most right now?', options: [['Software to run daily work', 'software'], ['More customers', 'growth']] },
+  { q: 'Is your business in coaching, real estate or car/bike rentals?', options: [['Yes', 'yes'], ['No / something else', 'no']] },
+  { q: 'Is your process standard, or very specific to you (many branches, unusual steps)?', options: [['Fairly standard', 'standard'], ['Very specific', 'specific']] },
+] as const;
+
+const Picker: React.FC<{ onPick: (t: Tab) => void }> = ({ onPick }) => {
+  const [answers, setAnswers] = useState<string[]>([]);
+  const step = answers.length;
+  let result: Tab | null = null;
+  if (answers[0] === 'growth') result = 'growth';
+  else if (answers.length === 3) result = answers[1] === 'yes' && answers[2] === 'standard' ? 'apps' : 'custom';
+  const copy: Record<Tab, string> = {
+    apps: 'Start with a 4ARKS App — ready software for your industry, set up in days.',
+    custom: '4ARKS Custom fits you — software built around your exact process.',
+    growth: '4ARKS Growth fits you — SEO, social and ads to bring in more customers.',
+  };
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className={className}
-    >
-      {children}
-    </motion.div>
+    <div className="fa-card p-7 md:p-9">
+      <div className="flex items-center justify-between gap-4">
+        <h2 className="font-display text-[24px] tracking-[-0.03em] text-dark">Which one is right for me?</h2>
+        {answers.length > 0 && (
+          <button onClick={() => setAnswers([])} className="text-[12px] text-dark/50 hover:text-dark flex items-center gap-1 cursor-pointer"><RotateCcw size={12} /> Start over</button>
+        )}
+      </div>
+      {result ? (
+        <div className="mt-6">
+          <p className="text-[16px] text-dark">{copy[result]}</p>
+          <button onClick={() => onPick(result!)} className="mt-5 fa-btn fa-btn-dark fa-btn-sm cursor-pointer">Show {tabs.find((t) => t.id === result)!.label} pricing <ArrowRight size={13} /></button>
+        </div>
+      ) : (
+        <div className="mt-6">
+          <p className="text-[12px] text-dark/45">Question {step + 1} of {answers[0] === 'growth' ? 1 : 3}</p>
+          <p className="mt-1 text-[16px] text-dark">{questions[step].q}</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {questions[step].options.map(([label, val]) => (
+              <button key={val} onClick={() => setAnswers([...answers, val])} className="h-10 px-5 rounded-full border border-dark/10 bg-white text-[14px] text-dark hover:bg-dark hover:text-white transition-colors cursor-pointer">
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
   );
 };
 
-const PricingPage: React.FC = () => {
-  const navigate = useNavigate();
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
+const Card: React.FC<{ dark?: boolean; children: React.ReactNode }> = ({ dark, children }) => (
+  <div className={`${dark ? 'fa-card-dark' : 'fa-card'} p-7 h-full flex flex-col`}>{children}</div>
+);
+const Ticks: React.FC<{ items: string[]; dark?: boolean }> = ({ items, dark }) => (
+  <ul className="mt-5 space-y-2.5">
+    {items.map((it) => (
+      <li key={it} className={`flex items-start gap-2.5 text-[13px] ${dark ? 'text-white/75' : 'text-dark/70'}`}><Check size={14} className="text-accent mt-0.5 shrink-0" /> {it}</li>
+    ))}
+  </ul>
+);
 
-  const toggleFaq = (index: number) => {
-    setOpenFaqIndex(openFaqIndex === index ? null : index);
+const PricingPage: React.FC = () => {
+  const [params, setParams] = useSearchParams();
+  const [tab, setTab] = useState<Tab>('apps'); // matches the prerendered HTML; ?tab= applied after mount
+  const [yearly, setYearly] = useState(false);
+
+  useEffect(() => {
+    const t = params.get('tab') as Tab;
+    if (t && tabs.some((x) => x.id === t)) setTab(t);
+  }, [params]);
+
+  const choose = (t: Tab) => {
+    setTab(t);
+    setParams(t === 'apps' ? {} : { tab: t }, { replace: true });
+    document.getElementById('plans')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const faqData = [
-    {
-      question: "Why don't you show prices on the website?",
-      answer: "Because every build is different. A WhatsApp bot for a 5-person team is not the same as one for a 500-person sales operation. We scope every project to your actual needs and give you a precise quote — not a package that over-charges some and under-serves others."
-    },
-    {
-      question: "How do I know if it's cheaper than what I'm paying now?",
-      answer: "Most of our clients recover the full build cost within 6–12 months of cancelling SaaS subscriptions. In your strategy call, we calculate this together so you see the ROI before committing to anything."
-    },
-    {
-      question: "What does the payment structure look like?",
-      answer: "Typically 50% upfront to begin and 50% on delivery. For larger projects, we structure 3 milestones. Retainer clients are billed monthly. We're flexible on structure for the right projects."
-    },
-    {
-      question: "Are there any recurring fees at all?",
-      answer: "Only to third-party infrastructure — hosting (₹500–₹3,000/month depending on scale), WhatsApp API fees if applicable, and any third-party APIs you choose to use. Nothing comes back to us."
-    },
-    {
-      question: "What if I want to add features after delivery?",
-      answer: "Since you own the code, any developer can extend it. We're available for additional builds, and past clients get priority scheduling. New features are scoped and quoted as separate projects."
-    },
-    {
-      question: "Do you offer refunds?",
-      answer: "We include revision rounds in every project and don't sign off until you're satisfied. If we can't deliver what was agreed and documented, we'll make it right or refund the relevant milestone. We have a zero-disputes record and intend to keep it."
-    }
-  ];
-
   return (
-    <div className="relative overflow-x-hidden bg-bg text-dark selection:bg-accent selection:text-bg">
+    <div className="overflow-x-hidden">
       <SEO
-        title="Pricing Strategy"
-        description="4ARKS builds custom AI software for a one-time project fee. No ongoing subscription costs. Own your CRM, website, and automations forever."
+        title="Pricing – Apps, Custom Software & Growth"
+        description="How 4ARKS pricing works: apps on a setup fee + monthly plan, custom software on a project fee + care plan, and growth services on a monthly retainer."
+        faqs={faqs}
+      />
+      <PageHero
+        pill="Pricing"
+        title="Clear Pricing for Every"
+        fade="Stage of Your Business."
+        lead="Pay monthly for a ready app, or own custom software outright. Start small and scale when you’re ready."
       />
 
-      {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━
-          SECTION 1: HERO
-          ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <BeamsBackground className="relative min-h-[70vh] w-full text-bg flex flex-col justify-center items-center py-28 px-6 text-center overflow-hidden">
-        <div className="relative z-10 max-w-4xl mx-auto space-y-8 flex flex-col items-center">
-          {/* Label Chip */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-block bg-accent/10 border border-accent/25 text-accent text-label px-4 py-1.5 rounded-full font-bold uppercase tracking-wider"
-          >
-            Pricing
-          </motion.div>
-
-          {/* H1 */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-sans font-black text-white leading-[1.1] tracking-tighter text-3xl md:text-5xl max-w-4xl text-center"
-          >
-            One-time investment. 
-            Zero recurring fees. 
-            You own it forever.
-          </motion.h1>
-
-          {/* Body */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.8 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-white/70 text-[16px] sm:text-[18px] leading-relaxed max-w-[720px] text-center font-sans"
-          >
-            We don't do subscription pricing. Every project is scoped to your exact needs and priced as a one-time fee. The software you get is yours to keep, modify, extend, and run — with no ongoing payments to us. Ever.
-          </motion.p>
-        </div>
-      </BeamsBackground>
-
-      {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━
-          SECTION 2: THE SIMPLE ECONOMICS
-          ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section className="bg-bg text-bg py-24 md:py-32 px-6 border-t border-white/5">
-        <div className="max-w-7xl mx-auto">
-          <SectionReveal className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="text-label text-accent font-semibold tracking-wider block">THE SIMPLE ECONOMICS</span>
-            <h2 className="text-dark font-sans font-black text-2xl sm:text-4xl tracking-tighter">
-              The math most SaaS companies don't want you to do.
-            </h2>
-          </SectionReveal>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
-            {/* SaaS Route Card */}
-            <SectionReveal>
-              <div className="bg-accent/20 border border-white/5 rounded-2xl p-8 sm:p-10 h-full flex flex-col justify-between space-y-8 relative overflow-hidden group">
-                <div className="space-y-6">
-                  <div className="flex justify-between items-center">
-                    <h3 className="text-lg font-sans font-bold text-dark/90">SaaS Route (Renting)</h3>
-                    <span className="text-xs uppercase bg-red-500/10 text-red-500 border border-red-500/20 px-3 py-1 rounded-full font-bold">Unending Cost</span>
-                  </div>
-                  <ul className="space-y-4 font-sans text-sm text-dark/60">
-                    <li className="flex justify-between border-b border-dark/5 pb-2">
-                      <span>HubSpot Starter</span>
-                      <span className="text-dark font-semibold">₹4,500/month</span>
-                    </li>
-                    <li className="flex justify-between border-b border-dark/5 pb-2">
-                      <span>Wati (WhatsApp bot)</span>
-                      <span className="text-dark font-semibold">₹4,000/month</span>
-                    </li>
-                    <li className="flex justify-between border-b border-dark/5 pb-2">
-                      <span>Zapier Professional</span>
-                      <span className="text-dark font-semibold">₹7,000/month</span>
-                    </li>
-                    <li className="flex justify-between border-b border-dark/5 pb-2">
-                      <span>Webflow Business</span>
-                      <span className="text-dark font-semibold">₹4,500/month</span>
-                    </li>
-                    <li className="flex justify-between pt-2 text-base text-red-400 font-bold">
-                      <span>Total Monthly Cost</span>
-                      <span>₹20,000/month</span>
-                    </li>
-                    <li className="flex justify-between text-base text-red-400 font-bold">
-                      <span>Total Yearly Cost</span>
-                      <span>₹2,40,000/year</span>
-                    </li>
-                  </ul>
-                </div>
-                <div className="border-t border-dark/10 pt-6 space-y-2">
-                  <div className="text-2xl font-sans font-black text-red-500">₹12,00,000</div>
-                  <div className="text-xs text-dark/40 uppercase tracking-wider font-bold">Total cost over 5 years · And you own nothing.</div>
-                </div>
-              </div>
-            </SectionReveal>
-
-            {/* 4ARKS Route Card */}
-            <SectionReveal>
-              <div className="bg-[#2D140A] border border-[#4E2A1C] rounded-2xl p-8 sm:p-10 h-full flex flex-col justify-between space-y-8 relative overflow-hidden group">
-                <div className="absolute top-0 right-0 w-48 h-48 bg-accent/5 rounded-full filter blur-[60px] pointer-events-none" />
-                <div className="space-y-6 relative z-10">
-                  <div className="flex justify-between items-center">
-                    <h3 className="text-lg font-sans font-bold text-white">4ARKS Route (Ownership)</h3>
-                    <span className="text-xs uppercase bg-accent/20 text-accent border border-accent/30 px-3 py-1 rounded-full font-bold">Asset Creation</span>
-                  </div>
-                  <ul className="space-y-4 font-sans text-sm text-white/70">
-                    <li className="flex justify-between border-b border-white/5 pb-2">
-                      <span>Custom AI CRM</span>
-                      <span className="text-accent font-semibold">One-time Fee</span>
-                    </li>
-                    <li className="flex justify-between border-b border-white/5 pb-2">
-                      <span>Custom WhatsApp System</span>
-                      <span className="text-accent font-semibold">One-time Fee</span>
-                    </li>
-                    <li className="flex justify-between border-b border-white/5 pb-2">
-                      <span>Custom Workflow Automation</span>
-                      <span className="text-accent font-semibold">One-time Fee</span>
-                    </li>
-                    <li className="flex justify-between border-b border-white/5 pb-2">
-                      <span>Custom Web Platform</span>
-                      <span className="text-accent font-semibold">One-time Fee</span>
-                    </li>
-                    <li className="flex justify-between pt-2 text-base text-accent font-bold">
-                      <span>Total Ongoing Subscriptions</span>
-                      <span>₹0/month</span>
-                    </li>
-                    <li className="flex justify-between text-base text-accent font-bold">
-                      <span>Maintenance Costs</span>
-                      <span>₹0/year</span>
-                    </li>
-                  </ul>
-                </div>
-                <div className="border-t border-white/10 pt-6 space-y-2 relative z-10">
-                  <div className="text-2xl font-sans font-black text-accent">One Project Fee</div>
-                  <div className="text-xs text-white/50 uppercase tracking-wider font-bold">Runs forever · Pays for itself within months · And you own everything.</div>
-                </div>
-              </div>
-            </SectionReveal>
-          </div>
-
-          <div className="flex flex-col items-center">
-            <GradientButton
-              onClick={() => navigate('/get-started')}
-              width="360px"
-              height="58px"
-              className="text-[14px] sm:text-[15px] font-sans font-extrabold text-white cursor-pointer"
-              style={{
-                '--color-background': '#B97A4B',
-                '--color-text': '#FFFFFF',
-                '--glow-start': '#FFFFFF',
-                '--glow-mid': '#000000',
-                '--border-inset': '3px',
-                '--inner-radius': '47px'
-              } as React.CSSProperties}
-            >
-              See What It Would Cost to Build Your Stack →
-            </GradientButton>
-          </div>
-        </div>
-      </section>
-
-      {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━
-          SECTION 3: ENGAGEMENT TYPES
-          ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section className="bg-dark text-bg py-24 md:py-32 px-6 border-t border-white/5">
-        <div className="max-w-7xl mx-auto">
-          <SectionReveal className="text-center max-w-3xl mx-auto mb-20 space-y-4">
-            <span className="text-label text-accent font-semibold tracking-wider block">HOW WE WORK</span>
-            <h2 className="text-white font-sans font-black text-3xl md:text-5xl tracking-tighter">
-              Three ways to engage.
-            </h2>
-          </SectionReveal>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-            {/* Card 1 — Starter */}
-            <SectionReveal className="h-full">
-              <div className="bg-accent/20 border border-white/5 rounded-2xl p-8 flex flex-col justify-between h-full hover:border-white/10 transition-all duration-300">
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="text-xl font-sans font-black text-bg/90">Single System</h3>
-                    <p className="text-xs text-bg/40 font-bold uppercase tracking-wider mt-1">Build One Thing, Own It Perfectly</p>
-                  </div>
-                  <p className="text-sm text-white/60 leading-relaxed italic border-l border-accent pl-4">
-                    "You know exactly what you need — a custom CRM, a WhatsApp bot, a workflow system, or a new website. Let's build it."
-                  </p>
-                  <div className="space-y-3 pt-2">
-                    <span className="text-xs text-accent uppercase font-bold tracking-wider block">What's included:</span>
-                    <ul className="space-y-2 text-sm text-white/70">
-                      <li className="flex items-center gap-2"><Check size={14} className="text-accent shrink-0" /> One custom system (your choice)</li>
-                      <li className="flex items-center gap-2"><Check size={14} className="text-accent shrink-0" /> Full codebase ownership</li>
-                      <li className="flex items-center gap-2"><Check size={14} className="text-accent shrink-0" /> 30-day post-launch support</li>
-                      <li className="flex items-center gap-2"><Check size={14} className="text-accent shrink-0" /> Documentation + team training</li>
-                      <li className="flex items-center gap-2"><Check size={14} className="text-accent shrink-0" /> 2 rounds of revisions</li>
-                      <li className="flex items-center gap-2"><Check size={14} className="text-accent shrink-0" /> All credentials handed over</li>
-                    </ul>
-                  </div>
-                </div>
-                <div className="mt-8 pt-6 border-t border-white/5 space-y-4">
-                  <div className="text-2xl font-sans font-black text-white">Custom quote</div>
-                  <button
-                    onClick={() => navigate('/get-started')}
-                    className="cta-button cta-button-white w-full py-4 text-sm"
-                  >
-                    Start This Project →
-                  </button>
-                </div>
-              </div>
-            </SectionReveal>
-
-            {/* Card 2 — Growth (Featured) */}
-            <SectionReveal className="h-full">
-              <div className="bg-[#2D140A] border border-[#4E2A1C] rounded-2xl p-8 flex flex-col justify-between h-full relative overflow-hidden shadow-2xl scale-100 lg:scale-[1.03] z-10">
-                <div className="absolute top-0 right-0 bg-accent text-dark text-[10px] uppercase font-bold px-4 py-1 rounded-bl-xl tracking-wider">
-                  Most Value
-                </div>
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="text-xl font-sans font-black text-white">Full Stack Build</h3>
-                    <p className="text-xs text-accent font-bold uppercase tracking-wider mt-1">Replace Your Entire SaaS Stack</p>
-                  </div>
-                  <p className="text-sm text-white/70 leading-relaxed italic border-l border-white/30 pl-4">
-                    "You're paying for multiple SaaS tools that half-work together. We build a unified custom system that replaces all of them."
-                  </p>
-                  <div className="space-y-3 pt-2">
-                    <span className="text-xs text-accent uppercase font-bold tracking-wider block">What's included:</span>
-                    <ul className="space-y-2 text-sm text-white/80">
-                      <li className="flex items-center gap-2"><Check size={14} className="text-accent shrink-0" /> 3–5 custom systems, built to work together</li>
-                      <li className="flex items-center gap-2"><Check size={14} className="text-accent shrink-0" /> AI CRM + WhatsApp + Workflow integration</li>
-                      <li className="flex items-center gap-2"><Check size={14} className="text-accent shrink-0" /> Priority build timeline</li>
-                      <li className="flex items-center gap-2"><Check size={14} className="text-accent shrink-0" /> 60-day post-launch support</li>
-                      <li className="flex items-center gap-2"><Check size={14} className="text-accent shrink-0" /> Full documentation + training</li>
-                      <li className="flex items-center gap-2"><Check size={14} className="text-accent shrink-0" /> Monthly strategy call for 3 months</li>
-                    </ul>
-                  </div>
-                </div>
-                <div className="mt-8 pt-6 border-t border-[#4E2A1C] space-y-4">
-                  <div className="text-2xl font-sans font-black text-white">Bundled quote <span className="text-xs text-accent font-normal">(Save 20-30%)</span></div>
-                  <GradientButton
-                    onClick={() => navigate('/get-started')}
-                    width="100%"
-                    height="50px"
-                    className="text-sm font-sans font-semibold text-white cursor-pointer"
-                    style={{
-                      '--color-background': '#B97A4B',
-                      '--color-text': '#FFFFFF',
-                      '--glow-start': '#FFFFFF',
-                      '--glow-mid': '#000000',
-                      '--border-inset': '2.5px',
-                      '--inner-radius': '47px'
-                    } as React.CSSProperties}
-                  >
-                    Replace My SaaS Stack →
-                  </GradientButton>
-                </div>
-              </div>
-            </SectionReveal>
-
-            {/* Card 3 — Enterprise */}
-            <SectionReveal className="h-full">
-              <div className="bg-accent/20 border border-white/5 rounded-2xl p-8 flex flex-col justify-between h-full hover:border-white/10 transition-all duration-300">
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="text-xl font-sans font-black text-bg/90">Ongoing Partner</h3>
-                    <p className="text-xs text-bg/40 font-bold uppercase tracking-wider mt-1">Your Dedicated AI Engineering Team</p>
-                  </div>
-                  <p className="text-sm text-white/60 leading-relaxed italic border-l border-accent pl-4">
-                    "You need continuous development, optimisation, and new features as your business grows — without hiring in-house engineers."
-                  </p>
-                  <div className="space-y-3 pt-2">
-                    <span className="text-xs text-accent uppercase font-bold tracking-wider block">What's included:</span>
-                    <ul className="space-y-2 text-sm text-white/70">
-                      <li className="flex items-center gap-2"><Check size={14} className="text-accent shrink-0" /> Unlimited scope — build, improve, maintain</li>
-                      <li className="flex items-center gap-2"><Check size={14} className="text-accent shrink-0" /> Dedicated engineer + designer on account</li>
-                      <li className="flex items-center gap-2"><Check size={14} className="text-accent shrink-0" /> Weekly syncs and roadmapping</li>
-                      <li className="flex items-center gap-2"><Check size={14} className="text-accent shrink-0" /> Priority SLA on all requests</li>
-                      <li className="flex items-center gap-2"><Check size={14} className="text-accent shrink-0" /> New AI agents and integrations as needed</li>
-                      <li className="flex items-center gap-2"><Check size={14} className="text-accent shrink-0" /> Quarterly business strategy reviews</li>
-                    </ul>
-                  </div>
-                </div>
-                <div className="mt-8 pt-6 border-t border-white/5 space-y-4">
-                  <div className="text-2xl font-sans font-black text-white">Monthly retainer</div>
-                  <button
-                    onClick={() => navigate('/get-started')}
-                    className="cta-button cta-button-white w-full py-4 text-sm"
-                  >
-                    Explore Retainer →
-                  </button>
-                </div>
-              </div>
-            </SectionReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━
-          SECTION 4: WHAT'S ALWAYS INCLUDED
-          ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section className="bg-bg text-bg py-24 md:py-32 px-6 border-t border-white/5 relative">
-        <div className="max-w-7xl mx-auto">
-          <SectionReveal className="text-center max-w-3xl mx-auto mb-20 space-y-4">
-            <span className="text-label text-accent font-semibold tracking-wider block">OUR GUARANTEE</span>
-            <h2 className="text-dark font-sans font-black text-3xl md:text-5xl tracking-tighter">
-              In every single project.
-            </h2>
-          </SectionReveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Item 1 */}
-            <SectionReveal>
-              <div className="bg-accent/20 border border-white/5 rounded-xl p-8 hover:border-accent/40 transition-all duration-300 h-full flex flex-col space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 bg-accent/10 rounded-xl text-accent border border-accent/20">
-                    <FileText size={20} />
-                  </div>
-                  <h3 className="text-lg font-sans font-bold text-dark">Full Codebase</h3>
-                </div>
-                <p className="text-sm text-dark/60 leading-relaxed font-sans">
-                  "Every file, every config, every credential — delivered to you at handover. It belongs to you from day one."
-                </p>
-              </div>
-            </SectionReveal>
-
-            {/* Item 2 */}
-            <SectionReveal>
-              <div className="bg-accent/20 border border-dark/5 rounded-xl p-8 hover:border-accent/40 transition-all duration-300 h-full flex flex-col space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 bg-accent/10 rounded-xl text-accent border border-accent/20">
-                    <Server size={20} />
-                  </div>
-                  <h3 className="text-lg font-sans font-bold text-dark">Hosting Setup</h3>
-                </div>
-                <p className="text-sm text-dark/60 leading-relaxed font-sans">
-                  "We deploy your system to your own hosting environment — Vercel, Railway, Supabase, or wherever you choose. Your infrastructure, your bill, your control."
-                </p>
-              </div>
-            </SectionReveal>
-
-            {/* Item 3 */}
-            <SectionReveal>
-              <div className="bg-accent/20 border border-dark/5 rounded-xl p-8 hover:border-accent/40 transition-all duration-300 h-full flex flex-col space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 bg-accent/10 rounded-xl text-accent border border-accent/20">
-                    <Info size={20} />
-                  </div>
-                  <h3 className="text-lg font-sans font-bold text-dark">Documentation</h3>
-                </div>
-                <p className="text-sm text-dark/60 leading-relaxed font-sans">
-                  "Clear technical documentation so any developer — us or someone else — can understand, maintain, and extend the system."
-                </p>
-              </div>
-            </SectionReveal>
-
-            {/* Item 4 */}
-            <SectionReveal>
-              <div className="bg-accent/20 border border-dark/5 rounded-xl p-8 hover:border-accent/40 transition-all duration-300 h-full flex flex-col space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 bg-accent/10 rounded-xl text-accent border border-accent/20">
-                    <Users size={20} />
-                  </div>
-                  <h3 className="text-lg font-sans font-bold text-dark">Team Training</h3>
-                </div>
-                <p className="text-sm text-dark/60 leading-relaxed font-sans">
-                  "We walk every relevant team member through the system before we sign off. No one is left guessing."
-                </p>
-              </div>
-            </SectionReveal>
-
-            {/* Item 5 */}
-            <SectionReveal>
-              <div className="bg-accent/20 border border-dark/5 rounded-xl p-8 hover:border-accent/40 transition-all duration-300 h-full flex flex-col space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 bg-accent/10 rounded-xl text-accent border border-accent/20">
-                    <Zap size={20} />
-                  </div>
-                  <h3 className="text-lg font-sans font-bold text-dark">Post-Launch Support</h3>
-                </div>
-                <p className="text-sm text-dark/60 leading-relaxed font-sans">
-                  "30–60 days of bug fixes and questions after go-live. We don't drop the handoff."
-                </p>
-              </div>
-            </SectionReveal>
-
-            {/* Item 6 */}
-            <SectionReveal>
-              <div className="bg-accent/20 border border-dark/5 rounded-xl p-8 hover:border-accent/40 transition-all duration-300 h-full flex flex-col space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 bg-accent/10 rounded-xl text-accent border border-accent/20">
-                    <Shield size={20} />
-                  </div>
-                  <h3 className="text-lg font-sans font-bold text-dark">Zero Lock-In</h3>
-                </div>
-                <p className="text-sm text-dark/60 leading-relaxed font-sans">
-                  "After handover, you're completely independent. No subscription. No ongoing payments to us. No dependency on our goodwill."
-                </p>
-              </div>
-            </SectionReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━
-          SECTION 5: FAQ ACCORDION
-          ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section className="bg-dark text-bg py-24 md:py-32 px-6 border-t border-white/5">
-        <div className="max-w-4xl mx-auto">
-          <SectionReveal className="text-center mb-16 space-y-4">
-            <span className="text-label text-accent font-semibold tracking-wider block">FAQ</span>
-            <h2 className="text-white font-sans font-black text-3xl md:text-5xl tracking-tighter">
-              Common questions about pricing.
-            </h2>
-          </SectionReveal>
-
-          <SectionReveal className="space-y-4">
-            {faqData.map((faq, index) => (
-              <div 
-                key={index}
-                className="bg-accent/20 border border-white/5 rounded-2xl overflow-hidden transition-all duration-300"
-              >
+      <section id="plans" className="fa-section !pt-14 scroll-mt-28">
+        <div className="fa-container">
+          <div className="flex justify-center">
+            <div role="tablist" aria-label="Pricing type" className="inline-flex gap-1 rounded-full bg-white border border-dark/[0.06] p-1 shadow-[0_10px_30px_-14px_rgba(14,14,14,0.2)]">
+              {tabs.map((t) => (
                 <button
-                  onClick={() => toggleFaq(index)}
-                  className="w-full px-6 py-5 sm:py-6 flex items-center justify-between text-left focus:outline-none"
+                  key={t.id}
+                  role="tab"
+                  aria-selected={tab === t.id}
+                  onClick={() => choose(t.id)}
+                  className={`h-10 px-6 rounded-full text-[14px] transition-colors cursor-pointer ${tab === t.id ? 'bg-dark text-white' : 'text-dark/60 hover:text-dark'}`}
                 >
-                  <span className="font-sans font-bold text-bg text-[15px] sm:text-[17px] pr-4">
-                    {faq.question}
-                  </span>
-                  <motion.div
-                    animate={{ rotate: openFaqIndex === index ? 180 : 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="text-accent shrink-0"
-                  >
-                    <ChevronDown size={20} />
-                  </motion.div>
+                  {t.label}
                 </button>
+              ))}
+            </div>
+          </div>
+          <p className="text-center mt-4 text-[13px] text-dark/50">{tabs.find((t) => t.id === tab)!.model}</p>
 
-                <AnimatePresence initial={false}>
-                  {openFaqIndex === index && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
-                    >
-                      <div className="px-6 pb-6 text-sm sm:text-[15px] text-white/60 font-sans leading-relaxed border-t border-white/5 pt-4">
-                        {faq.answer}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+          <div className="mt-10" role="tabpanel">
+            {tab === 'apps' && (
+              <>
+                <div className="flex justify-center mb-6">
+                  <label className="inline-flex items-center gap-3 text-[13px] text-dark/70 cursor-pointer">
+                    Monthly
+                    <button type="button" role="switch" aria-checked={yearly} aria-label="Yearly billing" onClick={() => setYearly((v) => !v)} className={`w-12 h-7 rounded-full relative transition-colors cursor-pointer ${yearly ? 'bg-accent' : 'bg-[#E4E4E2]'}`}>
+                      <span className={`absolute top-1 w-5 h-5 rounded-full bg-white shadow transition-all ${yearly ? 'left-6' : 'left-1'}`} />
+                    </button>
+                    Yearly <span className="fa-chip !h-6 !text-[11px]">Save with yearly</span>
+                  </label>
+                </div>
+                <div className="grid md:grid-cols-3 gap-4">
+                  {businessProducts.map((p, i) => (
+                    <Reveal key={p.key} delay={i * 0.06}>
+                      <Card dark={i === 0}>
+                        <div className="flex items-start justify-between gap-3">
+                          <div>
+                            <p className={`text-[16px] font-medium ${i === 0 ? 'text-white' : 'text-dark'}`}>{p.name}</p>
+                            <p className={`text-[12px] ${i === 0 ? 'text-white/45' : 'text-dark/45'}`}>{p.category}</p>
+                          </div>
+                          <span className={`fa-chip shrink-0 ${i === 0 ? 'fa-chip-dark' : ''}`}>{p.status}</span>
+                        </div>
+                        <p className={`mt-7 font-display text-[28px] tracking-[-0.04em] leading-tight ${i === 0 ? 'text-white' : 'text-dark'}`}>{p.pricing}</p>
+                        <p className={`mt-1 text-[12px] ${i === 0 ? 'text-white/45' : 'text-dark/45'}`}>Setup fee + {yearly ? 'yearly plan (discounted)' : 'monthly plan'}</p>
+                        <Link to={`/demo?product=${p.key}`} className={`mt-6 fa-btn fa-btn-sm w-full ${i === 0 ? 'fa-btn-accent' : 'fa-btn-dark'}`}>Book a free demo</Link>
+                        <Ticks items={appIncludes} dark={i === 0} />
+                      </Card>
+                    </Reveal>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {tab === 'custom' && (
+              <div className="grid lg:grid-cols-[1fr_1.6fr] gap-4">
+                <Reveal>
+                  <Card dark>
+                    <p className="text-[16px] font-medium">Custom project</p>
+                    <p className="text-[12px] text-white/45">Software built around your workflow</p>
+                    <p className="mt-7 font-display text-[28px] tracking-[-0.04em] leading-tight">Quote after the strategy call</p>
+                    <p className="mt-1 text-[12px] text-white/45">One-time project fee + yearly care plan</p>
+                    <Link to="/demo?type=custom" className="mt-6 fa-btn fa-btn-accent fa-btn-sm w-full">Book a strategy call</Link>
+                    <Ticks dark items={['Workflow study & blueprint', 'Weekly demos during the build', 'Full code ownership', 'Team training', '30–60 days of free fixes']} />
+                  </Card>
+                </Reveal>
+                <div className="grid sm:grid-cols-3 gap-4">
+                  {carePlans.map((c, i) => (
+                    <Reveal key={c.name} delay={i * 0.06}>
+                      <Card>
+                        <p className="text-[12px] uppercase tracking-[0.14em] text-dark/45">Care plan</p>
+                        <p className="mt-1 text-[18px] font-medium text-dark">{c.name}</p>
+                        <p className="mt-4 font-display text-[20px] tracking-[-0.03em] text-dark">Yearly</p>
+                        <Ticks items={c.items} />
+                      </Card>
+                    </Reveal>
+                  ))}
+                </div>
               </div>
-            ))}
-          </SectionReveal>
-        </div>
-      </section>
+            )}
 
-      {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━
-          SECTION 6: FINAL CTA BANNER
-          ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section className="bg-bg text-dark py-24 sm:py-32 px-6 text-center border-t border-dark/5 relative overflow-hidden flex flex-col items-center">
-        {/* Decorative Grid Lines */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
-        
-        <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center gap-6 text-center sm:gap-8">
-          <span className="text-label text-accent font-semibold tracking-wider uppercase block">BUILD ESTIMATE</span>
-          <h2 className="font-sans font-black text-3xl sm:text-5xl text-dark tracking-tighter leading-tight">
-            See what it would cost to <br />replace your SaaS stack.
-          </h2>
-          <p className="text-text-muted text-[15px] sm:text-[17px] leading-relaxed max-w-lg mx-auto font-sans">
-            Fill in a 3-minute brief. We'll come back with a build estimate and a 12-month cost comparison that shows you exactly what you'd save.
-          </p>
-          <div className="pt-4 flex flex-col items-center gap-4">
-            <GradientButton
-              onClick={() => navigate('/get-started')}
-              width="280px"
-              height="58px"
-              className="text-[15px] font-sans font-extrabold text-white cursor-pointer"
-              style={{
-                '--color-background': '#B97A4B',
-                '--color-text': '#FFFFFF',
-                '--glow-start': '#FFFFFF',
-                '--glow-mid': '#000000',
-                '--border-inset': '3px',
-                '--inner-radius': '47px'
-              } as React.CSSProperties}
-            >
-              Get My Free Build Estimate →
-            </GradientButton>
-            <p className="text-xs text-text-muted font-sans font-medium tracking-wide">
-              No commitment · Quote within 24 hours · No sales pitch
-            </p>
+            {tab === 'growth' && (
+              <div className="grid md:grid-cols-3 gap-4">
+                {growthPackages.map((g, i) => (
+                  <Reveal key={g.name} delay={i * 0.06}>
+                    <Card dark={g.highlight}>
+                      <p className={`text-[16px] font-medium ${g.highlight ? 'text-white' : 'text-dark'}`}>{g.name}</p>
+                      <p className={`text-[12px] ${g.highlight ? 'text-white/45' : 'text-dark/45'}`}>{g.body}</p>
+                      <p className={`mt-7 font-display text-[26px] tracking-[-0.04em] leading-tight ${g.highlight ? 'text-white' : 'text-dark'}`}>Price shared after audit</p>
+                      <p className={`mt-1 text-[12px] ${g.highlight ? 'text-white/45' : 'text-dark/45'}`}>Monthly retainer</p>
+                      <Link to="/contact?type=growth" className={`mt-6 fa-btn fa-btn-sm w-full ${g.highlight ? 'fa-btn-accent' : 'fa-btn-dark'}`}>Get a free growth audit</Link>
+                      <Ticks items={g.items} dark={g.highlight} />
+                    </Card>
+                  </Reveal>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>
+
+      {/* Picker + payment terms */}
+      <section className="fa-section !pt-0">
+        <div className="fa-container grid lg:grid-cols-2 gap-4">
+          <Reveal><Picker onPick={choose} /></Reveal>
+          <Reveal delay={0.06}>
+            <div className="fa-card p-7 md:p-9 h-full">
+              <h2 className="font-display text-[24px] tracking-[-0.03em] text-dark">Payment terms</h2>
+              <ul className="mt-6 space-y-4 text-[14px] text-dark/70">
+                <li><span className="text-dark font-medium">Apps:</span> setup fee upfront, then a monthly or yearly plan.</li>
+                <li><span className="text-dark font-medium">Custom:</span> usually 50% upfront and 50% on delivery; larger projects in three milestones.</li>
+                <li><span className="text-dark font-medium">Growth:</span> billed monthly, in advance.</li>
+                <li><span className="text-dark font-medium">GST:</span> added as applicable on every invoice.</li>
+              </ul>
+              <Link to="/refund" className="mt-6 inline-flex items-center gap-1.5 text-[13px] text-accent">Read the refund &amp; cancellation policy <ArrowRight size={13} /></Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <FAQSection items={faqs} title={<>Common Questions<br /><span className="fa-fade">About Pricing</span></>} />
+      <ContactBlock title={<>Get a Price for<br />Your Business</>} lead="Book a free demo and we’ll share exact pricing for your setup — no commitment." />
     </div>
   );
 };

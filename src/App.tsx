@@ -1,60 +1,126 @@
-
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import Home from './pages/Home';
-import ServicesOverview from './pages/ServicesOverview';
-import AboutPage from './pages/AboutPage';
-import PricingPage from './pages/PricingPage';
-import ContactPage from './pages/ContactPage';
-import GetStartedPage from './pages/GetStartedPage';
-import ThankYouPage from './pages/ThankYouPage';
-import AICRM from './pages/services/AICRM';
-import WhatsAppCall from './pages/services/WhatsAppCall';
-import WorkflowAutomation from './pages/services/WorkflowAutomation';
-import WebsiteDev from './pages/services/WebsiteDev';
-import BrandingDesign from './pages/services/BrandingDesign';
-import CareersPage from './pages/Careers';
-import NotFound from './pages/NotFound';
+import { markHydrated } from './lib/hydration';
 
+const AppsHub = lazy(() => import('./pages/apps/AppsHub'));
+const Syncic = lazy(() => import('./pages/apps/Syncic'));
+const Dsync = lazy(() => import('./pages/apps/Dsync'));
+const RentDesk = lazy(() => import('./pages/apps/RentDesk'));
+const ApplyPilot = lazy(() => import('./pages/apps/ApplyPilot'));
+const IndustriesHub = lazy(() => import('./pages/industries/IndustriesHub'));
+const RealEstate = lazy(() => import('./pages/industries/RealEstate'));
+const Coaching = lazy(() => import('./pages/industries/Coaching'));
+const Rentals = lazy(() => import('./pages/industries/Rentals'));
+const RestaurantsRetail = lazy(() => import('./pages/industries/RestaurantsRetail'));
+const Clinics = lazy(() => import('./pages/industries/Clinics'));
+const Hospitality = lazy(() => import('./pages/industries/Hospitality'));
+const WorkPage = lazy(() => import('./pages/WorkPage'));
+const CaseStudyPage = lazy(() => import('./pages/WorkPage').then((m) => ({ default: m.CaseStudyPage })));
+const BlogIndex = lazy(() => import('./pages/BlogPage'));
+const BlogPost = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogPost })));
+const PartnersPage = lazy(() => import('./pages/PartnersPage'));
+const CustomHub = lazy(() => import('./pages/custom/CustomHub'));
+const CrmErp = lazy(() => import('./pages/custom/CrmErp'));
+const AiAgents = lazy(() => import('./pages/custom/AiAgents'));
+const Automation = lazy(() => import('./pages/custom/Automation'));
+const WebApps = lazy(() => import('./pages/custom/WebApps'));
+const Institutions = lazy(() => import('./pages/custom/Institutions'));
+const GrowthHub = lazy(() => import('./pages/growth/GrowthHub'));
+const SeoGeo = lazy(() => import('./pages/growth/SeoGeo'));
+const SocialMedia = lazy(() => import('./pages/growth/SocialMedia'));
+const Ads = lazy(() => import('./pages/growth/Ads'));
+const Branding = lazy(() => import('./pages/growth/Branding'));
+const PricingPage = lazy(() => import('./pages/PricingPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const CareersPage = lazy(() => import('./pages/Careers'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const DemoPage = lazy(() => import('./pages/DemoPage'));
+const ThankYouPage = lazy(() => import('./pages/ThankYouPage'));
+const LegalPage = lazy(() => import('./pages/LegalPage'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+
+const PageFallback = () => <div className="min-h-screen bg-bg" aria-busy="true" />;
+
+/** Old URLs → new URLs (also mirrored as 301s in vercel.json and public/_redirects). */
+export const redirects: [string, string][] = [
+  ['/services', '/custom'],
+  ['/services/ai-crm', '/custom/crm-erp'],
+  ['/services/whatsapp-call-automation', '/custom/ai-agents'],
+  ['/services/workflow-automation', '/custom/automation'],
+  ['/services/website-development', '/custom/web-apps'],
+  ['/services/branding-design', '/growth/branding'],
+  ['/get-started', '/demo'],
+  ['/process', '/about'],
+];
 
 function App() {
   const location = useLocation();
 
-  // Reset scroll to top on every navigation event
   React.useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [location.pathname]);
+    markHydrated();
+  }, []);
+
+  React.useEffect(() => {
+    if (!location.hash) window.scrollTo(0, 0);
+  }, [location.pathname, location.hash]);
 
   return (
     <Layout>
-      <Routes>
-        {/* 
-          The 'index' route is the default child route for the parent. 
-          This ensures the Home page is rendered when the path is exactly '/' 
-          or when the app first initializes.
-        */}
-        <Route index element={<Home />} />
+      <Suspense fallback={<PageFallback />}>
+        <Routes>
+          <Route index element={<Home />} />
 
+          <Route path="/apps" element={<AppsHub />} />
+          <Route path="/apps/syncic" element={<Syncic />} />
+          <Route path="/apps/dsync" element={<Dsync />} />
+          <Route path="/apps/rentdesk" element={<RentDesk />} />
+          <Route path="/apps/apply-pilot" element={<ApplyPilot />} />
 
-        {/* Application Navigation Routes */}
-        <Route path="/services" element={<ServicesOverview />} />
-        <Route path="/services/ai-crm" element={<AICRM />} />
-        <Route path="/services/whatsapp-call-automation" element={<WhatsAppCall />} />
-        <Route path="/services/workflow-automation" element={<WorkflowAutomation />} />
-        <Route path="/services/website-development" element={<WebsiteDev />} />
-        <Route path="/services/branding-design" element={<BrandingDesign />} />
-        <Route path="/process" element={<AboutPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/pricing" element={<PricingPage />} />
-        <Route path="/careers" element={<CareersPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/get-started" element={<GetStartedPage />} />
-        <Route path="/thank-you" element={<ThankYouPage />} />
+          <Route path="/industries" element={<IndustriesHub />} />
+          <Route path="/industries/real-estate" element={<RealEstate />} />
+          <Route path="/industries/coaching" element={<Coaching />} />
+          <Route path="/industries/rentals" element={<Rentals />} />
+          <Route path="/industries/restaurants-retail" element={<RestaurantsRetail />} />
+          <Route path="/industries/clinics" element={<Clinics />} />
+          <Route path="/industries/hospitality" element={<Hospitality />} />
 
-        {/* Fallback Catch-all: Renders the custom NotFound page */}
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+          <Route path="/custom" element={<CustomHub />} />
+          <Route path="/custom/crm-erp" element={<CrmErp />} />
+          <Route path="/custom/ai-agents" element={<AiAgents />} />
+          <Route path="/custom/automation" element={<Automation />} />
+          <Route path="/custom/web-apps" element={<WebApps />} />
+          <Route path="/custom/institutions" element={<Institutions />} />
+
+          <Route path="/growth" element={<GrowthHub />} />
+          <Route path="/growth/seo-geo" element={<SeoGeo />} />
+          <Route path="/growth/social-media" element={<SocialMedia />} />
+          <Route path="/growth/ads" element={<Ads />} />
+          <Route path="/growth/branding" element={<Branding />} />
+
+          <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/work" element={<WorkPage />} />
+          <Route path="/work/:slug" element={<CaseStudyPage />} />
+          <Route path="/blog" element={<BlogIndex />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/partners" element={<PartnersPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/careers" element={<CareersPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/demo" element={<DemoPage />} />
+          <Route path="/thank-you" element={<ThankYouPage />} />
+          <Route path="/privacy" element={<LegalPage doc="privacy" />} />
+          <Route path="/terms" element={<LegalPage doc="terms" />} />
+          <Route path="/refund" element={<LegalPage doc="refund" />} />
+
+          {redirects.map(([from, to]) => (
+            <Route key={from} path={from} element={<Navigate to={to} replace />} />
+          ))}
+
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
     </Layout>
   );
 }

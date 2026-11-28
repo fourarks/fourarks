@@ -99,7 +99,7 @@ function HeroGeometric({
     return (
         <div className="relative min-h-[100vh] w-full flex items-center justify-center overflow-hidden bg-dark py-20 pt-28">
             {/* Background Glow using brand warm accent */}
-            <div className="absolute inset-0 bg-gradient-to-br from-[#B97A4B]/[0.05] via-transparent to-[#C88F62]/[0.05] blur-3xl" />
+            <div className="absolute inset-0 bg-gradient-to-br from-[#FF4D1F]/[0.05] via-transparent to-[#FF6A3D]/[0.05] blur-3xl" />
 
             <div className="absolute inset-0 overflow-hidden">
                 {/* Floating Shapes using brand-aligned gradients */}
@@ -108,7 +108,7 @@ function HeroGeometric({
                     width={600}
                     height={140}
                     rotate={12}
-                    gradient="from-[#B97A4B]/[0.15]"
+                    gradient="from-[#FF4D1F]/[0.15]"
                     className="left-[-10%] md:left-[-5%] top-[15%] md:top-[20%]"
                 />
 
@@ -117,7 +117,7 @@ function HeroGeometric({
                     width={500}
                     height={120}
                     rotate={-15}
-                    gradient="from-[#C88F62]/[0.15]"
+                    gradient="from-[#FF6A3D]/[0.15]"
                     className="right-[-5%] md:right-[0%] top-[60%] md:top-[65%]"
                 />
 
@@ -126,7 +126,7 @@ function HeroGeometric({
                     width={300}
                     height={80}
                     rotate={-8}
-                    gradient="from-[#6B554D]/[0.15]"
+                    gradient="from-[#6B6B6B]/[0.15]"
                     className="left-[5%] md:left-[10%] bottom-[5%] md:bottom-[10%]"
                 />
 
@@ -135,7 +135,7 @@ function HeroGeometric({
                     width={200}
                     height={60}
                     rotate={20}
-                    gradient="from-[#B97A4B]/[0.12]"
+                    gradient="from-[#FF4D1F]/[0.12]"
                     className="right-[15%] md:right-[20%] top-[10%] md:top-[15%]"
                 />
 
@@ -159,8 +159,8 @@ function HeroGeometric({
                         animate="visible"
                         className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.03] border border-white/[0.08]"
                     >
-                        <Circle className="h-2 w-2 fill-[#B97A4B]" />
-                        <span className="text-xs font-sans font-bold text-[#FBFAF1] tracking-wider uppercase">
+                        <Circle className="h-2 w-2 fill-[#FF4D1F]" />
+                        <span className="text-xs font-sans font-bold text-[#FFFFFF] tracking-wider uppercase">
                             {badge}
                         </span>
                     </motion.div>
@@ -180,7 +180,7 @@ function HeroGeometric({
                             <br />
                             <span
                                 className={cn(
-                                    "bg-clip-text text-transparent bg-gradient-to-r from-[#C88F62] via-[#FBFAF1] to-[#B97A4B]"
+                                    "bg-clip-text text-transparent bg-gradient-to-r from-[#FF6A3D] via-[#FFFFFF] to-[#FF4D1F]"
                                 )}
                             >
                                 {title2}
@@ -196,7 +196,7 @@ function HeroGeometric({
                         animate="visible"
                         className="w-full"
                     >
-                        <p className="text-base sm:text-lg text-[#FBFAF1]/70 leading-relaxed max-w-[540px] font-sans font-normal mx-auto text-center">
+                        <p className="text-base sm:text-lg text-[#FFFFFF]/70 leading-relaxed max-w-[540px] font-sans font-normal mx-auto text-center">
                             {description}
                         </p>
                     </motion.div>

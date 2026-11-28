@@ -8,9 +8,9 @@ export default {
     theme: {
         extend: {
             colors: {
-                offwhite: '#FBFAF1',
-                chocolate: '#2D140A',
-                ivory: '#B97A4B',
+                offwhite: '#FFFFFF',
+                chocolate: '#0E0E0E',
+                ivory: '#FF4D1F',
                 brand: "hsl(var(--brand))",
                 "brand-foreground": "hsl(var(--brand-foreground))",
             },

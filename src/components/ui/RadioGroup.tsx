@@ -30,8 +30,8 @@ export function RadioGroup({ options, value, onChange, error, variant = 'pill' }
                 ? "px-5 py-2.5 rounded-full text-center flex justify-center items-center"
                 : "px-5 py-4 rounded-xl flex items-center justify-center text-center h-[52px]",
               isSelected
-                ? "bg-[#B97A4B]/15 border-[#B97A4B] text-[#B97A4B] shadow-[0_0_12px_rgba(185,122,75,0.15)]"
-                : "bg-transparent border-[#B97A4B]/30 text-[#FBFAF1]/70 hover:border-[#B97A4B]/60",
+                ? "bg-dark border-dark text-white"
+                : "bg-white border-dark/10 text-dark/70 hover:border-dark/30",
               error && !isSelected && "border-red-400/40"
             )}
           >
