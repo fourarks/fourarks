@@ -5,14 +5,14 @@ import SEO from '../components/SEO'
 import PageHero from '../components/site/PageHero'
 import { Reveal, SectionHeader, FAQSection } from '../components/site/primitives'
 import { ApplicationForm } from '../components/careers/ApplicationForm'
-import { landing, roles, internship, applicationsOpen } from '../data/careers'
+import { landing, roles, applicationsOpen } from '../data/careers'
 
 const whyIcons = [Rocket, Users, TrendingUp, MapPin, Award]
 
 export const ApplySection: React.FC<{ initialRole?: (typeof roles)[number]['key'] }> = ({ initialRole }) => (
   <section id="apply" className="fa-section scroll-mt-24">
     <div className="fa-container max-w-[860px]">
-      <SectionHeader pill="Apply Now" title="Apply for an Internship" lead={`One short form for all three roles. Applications close on ${internship.applyBy}.`} className="mb-10" />
+      <SectionHeader pill="Apply Now" title="Apply for an Internship" lead="One short form for all three roles." className="mb-10" />
       <Reveal>
         <div className="fa-card p-6 sm:p-10">
           {applicationsOpen ? (
@@ -56,15 +56,14 @@ const CareersPage: React.FC = () => (
         <SectionHeader pill="Open Roles" title="Open internships" className="mb-10" />
         <Reveal>
           <div className="fa-card overflow-hidden">
-            <div className="hidden md:grid grid-cols-[1.6fr_1fr_1fr_0.8fr_auto] gap-4 px-7 py-4 text-[11px] uppercase tracking-[0.14em] text-dark/40 border-b border-dark/[0.06]">
-              <span>Role</span><span>Type</span><span>Location</span><span>Apply by</span><span className="w-24" />
+            <div className="hidden md:grid grid-cols-[1.6fr_1fr_1fr_auto] gap-4 px-7 py-4 text-[11px] uppercase tracking-[0.14em] text-dark/40 border-b border-dark/[0.06]">
+              <span>Role</span><span>Type</span><span>Location</span><span className="w-24" />
             </div>
             {roles.map((r) => (
-              <Link key={r.key} to={r.route} className="grid md:grid-cols-[1.6fr_1fr_1fr_0.8fr_auto] gap-1 md:gap-4 items-center px-7 py-5 border-b last:border-b-0 border-dark/[0.06] hover:bg-[#F7F7F6] transition-colors group">
+              <Link key={r.key} to={r.route} className="grid md:grid-cols-[1.6fr_1fr_1fr_auto] gap-1 md:gap-4 items-center px-7 py-5 border-b last:border-b-0 border-dark/[0.06] hover:bg-[#F7F7F6] transition-colors group">
                 <span className="font-display text-[19px] tracking-[-0.02em] text-dark group-hover:text-accent">{r.title}</span>
                 <span className="text-[14px] text-dark/60">Internship, full-time</span>
                 <span className="text-[14px] text-dark/60">Remote, India</span>
-                <span className="text-[14px] text-dark/60">{internship.applyByShort}</span>
                 <span className="text-[13px] text-dark/60 group-hover:text-accent flex items-center gap-1 md:w-24 md:justify-end mt-2 md:mt-0">View role <ArrowUpRight size={13} /></span>
               </Link>
             ))}

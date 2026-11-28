@@ -42,7 +42,7 @@ const RolePage: React.FC<{ id: RoleKey }> = ({ id }) => {
       <PageHero
         pill="Internship · 100% remote"
         title={r.title}
-        lead={`Internship · Full-time · 100% remote (anywhere in India) · Apply by ${internship.applyBy}`}
+        lead="Internship · Full-time · 100% remote (anywhere in India)"
         actions={
           <>
             <a href="#apply" className="fa-btn fa-btn-dark">Apply Now <ArrowRight size={15} /></a>

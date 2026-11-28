@@ -2,14 +2,14 @@
  * Careers content — from "4arks Careers Page: Tech Internships (Website Copy + Form)", 29 Nov 2026.
  *
  * When applications close: set `applicationsOpen` to false (removes the job
- * markup and the form, as Google requires), or move `applyBy` / `validThrough`
+ * markup and the form, as Google requires), or move `validThrough`
  * if the deadline is extended.
  */
 export const applicationsOpen = true;
 
 export const internship = {
-  applyBy: '13 December 2026',
-  applyByShort: '13 Dec 2026',
+  // Deadline is not shown on the pages; it is only used in the JobPosting markup so
+  // Google stops listing the jobs after this date.
   validThrough: '2026-12-13T23:59',
   datePosted: '2026-11-30',
 };
@@ -100,7 +100,7 @@ export const roles: Role[] = [
       'Good to have: Next.js, Supabase, Docker, Linux basics, QR/barcode libraries.',
     ],
     outcomes: ['Ship at least one complete module, tested and live.', 'Ship at least 3 features or client customisations in our client projects.'],
-    howToApply: 'Click Apply Now and share your resume and GitHub link. Shortlisted candidates receive a 48-hour take-home assignment. Applications close on 13 December 2026.',
+    howToApply: 'Click Apply Now and share your resume and GitHub link. Shortlisted candidates receive a 48-hour take-home assignment.',
     identifier: '4ARKS-INT-FS-01',
     schemaDescription:
       '<p>4ARKS is hiring a Full Stack Developer Intern for a 100% remote internship, open to candidates anywhere in India. You will build web applications and business software for clients across industries using React, Node.js and SQL.</p><ul><li>Build REST APIs and database schemas</li><li>Connect React screens to the backend</li><li>Integrate WhatsApp, payment and Google APIs</li></ul><p>2-month training phase with a performance-based stipend, then a paid role based on performance.</p>',
@@ -130,7 +130,7 @@ export const roles: Role[] = [
       'Good to have: LangChain or LlamaIndex, vector databases (pgvector, Pinecone, Chroma), FastAPI, n8n.',
     ],
     outcomes: ['Ship 2–3 AI features or automations that run in a live product.', 'Document each one with its prompt, model, monthly cost and limits.'],
-    howToApply: 'Click Apply Now and share your resume and your GitHub link or an AI project you built. Shortlisted candidates receive a 48-hour take-home assignment. Applications close on 13 December 2026.',
+    howToApply: 'Click Apply Now and share your resume and your GitHub link or an AI project you built. Shortlisted candidates receive a 48-hour take-home assignment.',
     identifier: '4ARKS-INT-AI-01',
     schemaDescription:
       '<p>4ARKS is hiring an AI/ML Engineer Intern for a 100% remote internship, open to candidates anywhere in India. You will build AI features for live business software in Python: LLM-powered features, machine learning models on business data and automations.</p><ul><li>Build generative AI features with LLM APIs</li><li>Train ML models such as lead scoring</li><li>Build RAG features and automation workflows</li></ul><p>2-month training phase with a performance-based stipend, then a paid role based on performance.</p>',
@@ -161,7 +161,7 @@ export const roles: Role[] = [
       'Portfolio required: at least one app or website that you designed and built.',
     ],
     outcomes: ['Redesign and build the key screens of at least 2 products.', 'Create a shared component library that the whole team uses.'],
-    howToApply: 'Click Apply Now and share your resume, portfolio link and GitHub link. Shortlisted candidates receive a 48-hour take-home assignment. Applications close on 13 December 2026.',
+    howToApply: 'Click Apply Now and share your resume, portfolio link and GitHub link. Shortlisted candidates receive a 48-hour take-home assignment.',
     identifier: '4ARKS-INT-UX-01',
     schemaDescription:
       '<p>4ARKS is hiring a UI/UX & Frontend Developer Intern for a 100% remote internship, open to candidates anywhere in India. You will design screens in Figma and build them in React for live business software.</p><ul><li>Design user flows and high-fidelity screens in Figma</li><li>Build responsive React components connected to APIs</li><li>Create and maintain a design system</li></ul><p>2-month training phase with a performance-based stipend, then a paid role based on performance.</p>',
