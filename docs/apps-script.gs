@@ -136,7 +136,15 @@ function doPost(e) {
       if (data.fullTimeAvailable && data.fullTimeAvailable !== 'Yes') {
         return json({ result: 'error', error: 'Full-time availability is required for this internship.' });
       }
-      data.resumeUrl = saveResume(data);
+      try {
+        data.resumeUrl = saveResume(data);
+      } catch (driveErr) {
+        // Drive not authorised (or full): never lose the application — email the resume to the team instead.
+        if (String(driveErr).indexOf('larger than 5 MB') !== -1) throw driveErr;
+        console.error('Drive save failed, emailing resume instead: ' + driveErr);
+        emailResumeToTeam(data, driveErr);
+        data.resumeUrl = 'Emailed to ' + CONTACT_EMAIL + ' (Drive not available)';
+      }
       delete data.resumeBase64; // never written to the sheet
     }
 
@@ -176,6 +184,34 @@ function saveResume(data) {
   var stamp = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd');
   var blob = Utilities.newBlob(bytes, 'application/pdf', who + ' - ' + role + ' - ' + stamp + '.pdf');
   return resumeFolder().createFile(blob).getUrl();
+}
+
+/* Fallback when Drive can't be used: send the resume and key details to the team inbox. */
+function emailResumeToTeam(data, reason) {
+  var attachments = [];
+  if (data.resumeBase64) {
+    var bytes = Utilities.base64Decode(data.resumeBase64);
+    if (bytes.length > MAX_RESUME_BYTES) throw new Error('Resume is larger than 5 MB.');
+    attachments.push(Utilities.newBlob(bytes, 'application/pdf', (data.fullName || 'Candidate') + ' - resume.pdf'));
+  }
+  MailApp.sendEmail({
+    to: CONTACT_EMAIL,
+    subject: 'Internship application — ' + (data.role || 'Intern') + ' — ' + (data.fullName || ''),
+    body:
+      'New internship application (resume attached).\n\n' +
+      'Name: ' + (data.fullName || '') + '\nEmail: ' + (data.email || '') + '\nPhone: ' + (data.phone || '') +
+      '\nRole: ' + (data.role || '') + '\nCollege: ' + (data.college || '') + '\nGitHub: ' + (data.github || '') +
+      '\nPortfolio: ' + (data.portfolio || '') + '\n\nFull details are in the "careers" tab of the sheet.\n\n' +
+      '(Sent by email because saving to Drive failed: ' + reason + ')',
+    attachments: attachments,
+    name: '4ARKS Website',
+  });
+}
+
+/* Run this once from the editor (function dropdown → authorizeDrive → Run) to grant Drive access and create the folder. */
+function authorizeDrive() {
+  var folder = resumeFolder();
+  console.log('Drive is authorised. Resume folder: ' + folder.getName() + ' — ' + folder.getUrl());
 }
 
 /* The resume folder: RESUME_FOLDER_ID if set, otherwise found/created by name once and remembered. */
