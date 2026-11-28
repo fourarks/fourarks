@@ -1,5 +1,5 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
-import { BeamsBackground } from './ui/beams-background';
+import { isChunkLoadError, reloadOnce } from '../lib/chunkReload';
 
 interface Props {
   children: ReactNode;
@@ -7,65 +7,51 @@ interface Props {
 
 interface State {
   hasError: boolean;
+  reloading: boolean;
 }
 
+/**
+ * Last-resort error screen. If the error is a page chunk that no longer exists
+ * (the site was updated while this tab was open), reload once instead of
+ * showing an error — the reload brings in the new version of the page.
+ */
 class ErrorBoundary extends Component<Props, State> {
-  public state: State = {
-    hasError: false
-  };
+  public state: State = { hasError: false, reloading: false };
 
-  public static getDerivedStateFromError(_: Error): State {
-    return { hasError: true };
+  public static getDerivedStateFromError(error: Error): State {
+    return { hasError: true, reloading: isChunkLoadError(error) };
   }
 
-  public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    // Optional developer-facing debug logs can go here
+  public componentDidCatch(error: Error, _errorInfo: ErrorInfo) {
+    if (isChunkLoadError(error) && !reloadOnce()) {
+      this.setState({ reloading: false });
+    }
   }
-
-  public handleReset = () => {
-    this.setState({ hasError: false });
-    window.location.href = '/';
-  };
 
   public render() {
-    if (this.state.hasError) {
-      return (
-        <div className="relative overflow-x-hidden bg-bg text-dark min-h-screen flex flex-col justify-between">
-          <BeamsBackground className="relative text-bg min-h-screen flex flex-col justify-center items-center py-28 px-6 text-center overflow-hidden">
-            <div className="relative z-10 max-w-2xl mx-auto space-y-8">
-              <div className="space-y-4">
-                <span className="inline-block bg-accent text-dark text-xs font-sans font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full">
-                  System Alert
-                </span>
-                <h1 className="font-sans font-black text-bg text-4xl md:text-6xl leading-tight tracking-tight">
-                  Something went wrong.
-                </h1>
-                <p className="text-bg/60 text-lg max-w-md mx-auto font-sans leading-relaxed">
-                  An unexpected error has occurred. Please reload the page or head back to the Home page.
-                </p>
-              </div>
+    if (!this.state.hasError) return this.props.children;
 
-              <div className="flex flex-wrap gap-4 justify-center pt-4">
-                <button
-                  onClick={() => window.location.reload()}
-                  className="cta-button inline-block bg-white text-dark font-sans font-semibold py-4 px-8 rounded-full hover:bg-[#FFFFFF] active:scale-[0.99] transition-all shadow-md cursor-pointer"
-                >
-                  Reload Page
-                </button>
-                <button
-                  onClick={this.handleReset}
-                  className="cta-button inline-block bg-accent text-dark font-sans font-semibold py-4 px-8 rounded-full hover:bg-accent-warm active:scale-[0.99] transition-all shadow-md cursor-pointer"
-                >
-                  ← Go Home
-                </button>
-              </div>
-            </div>
-          </BeamsBackground>
+    if (this.state.reloading) {
+      return (
+        <div className="min-h-screen bg-bg flex items-center justify-center px-6 text-center">
+          <p className="text-[15px] text-dark/60">Loading the latest version of the site…</p>
         </div>
       );
     }
 
-    return this.props.children;
+    return (
+      <div className="min-h-screen bg-bg flex items-center justify-center px-5">
+        <div className="fa-card max-w-[520px] w-full p-8 md:p-10 text-center">
+          <span className="fa-pill">Something went wrong</span>
+          <h1 className="fa-h2 text-dark mt-5 !text-[clamp(30px,5vw,44px)]">This page didn’t load</h1>
+          <p className="mt-4 text-[15px] text-dark/60">Please reload the page. If it keeps happening, go back to the home page.</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <button onClick={() => window.location.reload()} className="fa-btn fa-btn-dark cursor-pointer">Reload page</button>
+            <a href="/" className="fa-btn fa-btn-light">Home page</a>
+          </div>
+        </div>
+      </div>
+    );
   }
 }
 
