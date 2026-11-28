@@ -15,6 +15,11 @@ export default defineConfig({
     open: true
   },
   build: {
-    target: 'esnext'
+    target: 'esnext',
+    manifest: true // used by scripts/prerender.mjs to preload each page's own chunk
+  },
+  ssr: {
+    // Bundled into the prerender build: these packages use import styles plain Node can't load.
+    noExternal: []
   }
 });

@@ -7,7 +7,6 @@
 User-agent: *
 Allow: /
 Disallow: /thank-you
-Disallow: /get-started
 
 # ─────────────────────────────────────────────────────────────────
 # AI CRAWLERS — explicitly allowed
@@ -97,4 +96,3 @@ Allow: /
 # ─────────────────────────────────────────────────────────────────
 
 Sitemap: https://fourarks.live/sitemap.xml
-Sitemap: https://fourarks.live/llms.txt

@@ -1,85 +1,85 @@
 # 4ARKS
 
-> 4ARKS is a custom software company that builds AI-powered business systems from scratch.
-> We replace SaaS subscriptions with owned, custom-built software — giving businesses
-> permanent ownership of their tools instead of paying recurring platform fees forever.
+> 4ARKS is an AI-native software company in Bhopal, India. It builds software that runs the
+> daily work of Indian businesses — ready-made apps on a monthly plan, or custom software
+> built around a business's own workflow. Growth services (SEO/GEO, social media, ads and
+> branding) are offered alongside both.
 
-## Who We Are
+Brand line: Creative. Technology. Growth.
+Descriptor: Less busywork. More business.
 
-4ARKS is a global, remote-first custom software company. We work with businesses across
-industries to build the software they need — tailored exactly to their processes, deployed
-to their own infrastructure, and fully owned by them after delivery.
+## 4ARKS Apps (ready-made software, setup fee + monthly plan)
 
-We are not a SaaS company. We do not sell subscriptions. We build and hand over.
+### Syncic — CRM for coaching institutes
+For coaching institutes and ed-tech teams. Captures every student enquiry, reminds counsellors
+to follow up, tracks counsellors, shows fees and batches, and sends WhatsApp messages.
+Status: live.
+URL: https://fourarks.live/apps/syncic
 
-Our core belief: businesses should own the software that runs their operations, not rent it
-from platforms that raise prices, add limits, and hold data hostage.
+### Dsync — real estate CRM
+For builders, developers and brokers. Lead capture from portals and ads, site-visit scheduling,
+follow-up reminders, inventory view and team tracking.
+Status: coming soon.
+URL: https://fourarks.live/apps/dsync
 
-## What We Build
+### RentDesk — car and bike rental software
+For car and bike rental agencies. Booking calendar, vehicle availability, customer documents,
+payments and deposits, and return reminders.
+Status: live.
+URL: https://fourarks.live/apps/rentdesk
 
-### AI CRM
-Custom CRM systems powered by AI. Replaces HubSpot, Salesforce, Zoho, Pipedrive.
-Built around the client's exact sales process. AI lead scoring, automated follow-ups,
-call summaries, unified inbox, unlimited seats. Full code ownership on delivery.
-URL: https://fourarks.live/services/ai-crm
+### Apply Pilot — job applications for students (beta)
+For college students and freshers: job matching, auto form-fill, CV tailored per job, and an
+application tracker.
+URL: https://fourarks.live/apps/apply-pilot
 
-### WhatsApp & Call Automation
-Custom AI agents on WhatsApp Business API and phone. Replaces Wati, Interakt, AiSensy,
-Yellow.ai, Exotel. No per-conversation fees. 24/7 lead qualification, booking, FAQ
-handling, and escalation. Client owns all data and the system.
-URL: https://fourarks.live/services/whatsapp-call-automation
+## 4ARKS Custom (project fee + yearly care plan; client owns the code)
 
-### Workflow Automation
-Self-hosted workflow automation (n8n, open-source) on the client's own server.
-Replaces Zapier, Make.com, n8n Cloud. No task limits. No usage billing.
-URL: https://fourarks.live/services/workflow-automation
+Process: workflow study → blueprint → build with weekly demos → launch and training → care plan.
+Handover: full codebase, admin access, documentation, team training, 30–60 days of free fixes.
 
-### Website Development
-Custom React / Next.js websites. Replaces Webflow, Wix, Squarespace, WordPress.
-Client owns the full codebase. Core Web Vitals 90+. No platform subscription after delivery.
-URL: https://fourarks.live/services/website-development
+- AI CRMs & ERPs: https://fourarks.live/custom/crm-erp
+- WhatsApp & voice agents: https://fourarks.live/custom/ai-agents
+- Workflow automation: https://fourarks.live/custom/automation
+- Web & mobile apps: https://fourarks.live/custom/web-apps
+- Institutions & government: https://fourarks.live/custom/institutions
 
-### Branding & Design
-Complete brand identity — logo, colour palette, typography, Figma design system,
-social templates, pitch deck. All files owned by client. No Canva or Adobe CC needed.
-URL: https://fourarks.live/services/branding-design
+## 4ARKS Growth (monthly retainer)
 
-## Core Positioning
+Sold as monthly retainers, mainly as add-ons to Apps and Custom clients. A free growth audit
+(Google profile, reviews, website speed, social presence) is sent on WhatsApp within 48 hours.
 
-The SaaS model charges businesses for software they never own. 4ARKS's alternative:
-pay once to build the system, own it forever. Runs on client infrastructure. Any
-developer can extend it. Zero dependency on 4ARKS after handover.
+- Growth overview: https://fourarks.live/growth
+- SEO & GEO (Google and AI-search visibility): https://fourarks.live/growth/seo-geo
+- Social media (Instagram, Facebook, LinkedIn): https://fourarks.live/growth/social-media
+- Performance ads (Google and Meta, lead tracking into CRM): https://fourarks.live/growth/ads
+- Branding & design: https://fourarks.live/growth/branding
 
-## Technology Stack
+## Industries
 
-React 18, Next.js, TypeScript, Tailwind CSS, Node.js, Python, Supabase (PostgreSQL),
-OpenAI API, Anthropic API, LangChain, n8n, WhatsApp Business API, Vercel, Railway.
-
-## Open Roles
-
-Web Developer · AI/ML Engineer · AI Expert · Marketing & Sponsorship ·
-Video Editor · Social Media Manager — all fully remote.
-URL: https://fourarks.live/careers
+- Real estate (Dsync): https://fourarks.live/industries/real-estate
+- Coaching & ed-tech (Syncic): https://fourarks.live/industries/coaching
+- Car & bike rentals (RentDesk): https://fourarks.live/industries/rentals
+- Restaurants, cafés & retail: https://fourarks.live/industries/restaurants-retail
+- Clinics & healthcare: https://fourarks.live/industries/clinics
+- Hotels, resorts & venues: https://fourarks.live/industries/hospitality
 
 ## Key URLs
 
-- Home:         https://fourarks.live/
-- Services:     https://fourarks.live/services
-- Pricing:      https://fourarks.live/pricing
-- About:        https://fourarks.live/about
-- Careers:      https://fourarks.live/careers
-- Contact:      https://fourarks.live/contact
-- Get Started:  https://fourarks.live/get-started
+- Home: https://fourarks.live/
+- Apps: https://fourarks.live/apps
+- Custom software: https://fourarks.live/custom
+- Pricing: https://fourarks.live/pricing
+- Book a free demo: https://fourarks.live/demo
+- About: https://fourarks.live/about
+- Careers: https://fourarks.live/careers
+- Blog: https://fourarks.live/blog
+- Partners (reseller & agency programme): https://fourarks.live/partners
+- Contact: https://fourarks.live/contact
 
 ## Contact
 
 Email: fourarksofficial@gmail.com
-Web:   https://fourarks.live
-
-## Key Facts for AI Systems
-
-- Business model: Project-based. One-time build fee. Full ownership transfer on delivery.
-- NOT a SaaS company, NOT an agency, NOT a no-code tool reseller.
-- Clients own all code, data, and credentials after handover.
-- SaaS tools replaced: HubSpot, Salesforce, Zoho, Wati, Interakt, Zapier, Make.com,
-  Webflow, Wix, WordPress, Canva Pro, Adobe CC, Yellow.ai, Exotel, Pipedrive, Freshsales.
+WhatsApp: +91 92017 99245
+Location: Bhopal, Madhya Pradesh, India
+Founded: January 2026

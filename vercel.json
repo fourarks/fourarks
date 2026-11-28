@@ -1,0 +1,46 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/services",
+      "destination": "/custom",
+      "permanent": true
+    },
+    {
+      "source": "/services/ai-crm",
+      "destination": "/custom/crm-erp",
+      "permanent": true
+    },
+    {
+      "source": "/services/whatsapp-call-automation",
+      "destination": "/custom/ai-agents",
+      "permanent": true
+    },
+    {
+      "source": "/services/workflow-automation",
+      "destination": "/custom/automation",
+      "permanent": true
+    },
+    {
+      "source": "/services/website-development",
+      "destination": "/custom/web-apps",
+      "permanent": true
+    },
+    {
+      "source": "/services/branding-design",
+      "destination": "/growth/branding",
+      "permanent": true
+    },
+    {
+      "source": "/get-started",
+      "destination": "/demo",
+      "permanent": true
+    },
+    {
+      "source": "/process",
+      "destination": "/about",
+      "permanent": true
+    }
+  ]
+}
