@@ -2,9 +2,9 @@
  * Site-wide facts. Every page reads contact details from here, so a change
  * (domain email, office address, LinkedIn URL) is made once.
  *
- * TODO before launch (from the website plan): confirm the WhatsApp number,
- * switch to the domain email, add the Bhopal office address, LinkedIn company
- * page, Facebook, YouTube and Google Business Profile links.
+ * Confirmed: WhatsApp number and domain email.
+ * TODO before launch (from the website plan): add the Bhopal office address,
+ * LinkedIn company page, Facebook, YouTube and Google Business Profile links.
  */
 export const SITE = {
   name: '4ARKS',
@@ -12,8 +12,8 @@ export const SITE = {
   brandLine: 'Creative. Technology. Growth.',
   descriptor: 'Less busywork. More business.',
   positioning: '4ARKS builds AI-native software that runs the daily work of Indian businesses, ready to use or built around you.',
-  email: 'fourarksofficial@gmail.com', // plan: switch to hello@fourarks.live once the mailbox exists
-  whatsappNumber: '919201799245', // digits only, used for wa.me links — confirm before launch
+  email: 'contact@fourarks.live',
+  whatsappNumber: '919201799245', // digits only (country code + number), used for wa.me links
   whatsappDisplay: '+91 92017 99245',
   city: 'Bhopal',
   region: 'Madhya Pradesh',
