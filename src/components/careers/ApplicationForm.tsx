@@ -295,7 +295,7 @@ export function ApplicationForm({ initialRole }: { initialRole?: RoleKey }) {
       </Section>
 
       <Section title="Availability">
-        <Field as="div" label={`Can you work full-time (6–8 hours a day) from ${internship.window}?`} required error={errors.fullTime}>
+        <Field as="div" label="Can you work full-time (6–8 hours a day) for the full 2-month internship?" required error={errors.fullTime}>
           <div className="flex gap-2">
             {(['Yes', 'No'] as const).map((v) => (
               <label key={v} className={`inline-flex items-center justify-center h-10 px-6 rounded-full border text-[14px] cursor-pointer ${f.fullTime === v ? 'bg-dark text-white border-dark' : 'bg-white text-dark/70 border-dark/10'}`}>
@@ -305,11 +305,11 @@ export function ApplicationForm({ initialRole }: { initialRole?: RoleKey }) {
           </div>
           {rejectNo && (
             <p role="alert" className="mt-3 rounded-xl bg-accent/10 text-accent text-[13px] px-4 py-3">
-              This internship needs full-time availability from {internship.window}, so we can’t take your application this time. Keep an eye on this page for future openings.
+              This internship needs full-time availability for the full 2 months, so we can’t take your application this time. Keep an eye on this page for future openings.
             </p>
           )}
         </Field>
-        <Field label="Do you have exams or other commitments between January and March 2027?" error={errors.commitments}>
+        <Field label="Do you have exams or other commitments during the internship?" error={errors.commitments}>
           <textarea rows={2} className={`${input} border-dark/[0.07] resize-none`} value={f.commitments} onChange={(e) => set('commitments', e.target.value)} />
         </Field>
         <Field label="How did you hear about this internship?" required error={errors.source}>

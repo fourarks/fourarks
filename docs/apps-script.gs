@@ -108,7 +108,7 @@ function columnsFor(sheetName) {
       ['GitHub', v('github')],
       ['Skills', v('skills')],
       ['Project (screening answer)', v('project')],
-      ['Full-time Jan–Mar 2027', v('fullTimeAvailable')],
+      ['Full-time for 2 months', v('fullTimeAvailable')],
       ['Exams / commitments', v('commitments')],
       ['Stipend & no-fee confirmed', v('stipendAndNoFeeAcknowledged')],
       ['Resume', v('resumeUrl')],
@@ -278,7 +278,7 @@ function sendCareersConfirmation(recipientEmail, fullName, roleName) {
         '</div>' +
         '<div style="margin:20px 32px;padding:18px 20px;background:#0E0E0E;border-radius:16px;">' +
           '<p style="margin:0;font-size:13px;line-height:1.6;color:rgba(255,255,255,0.75);">' +
-            '<strong style="color:#FFFFFF;">Internship details:</strong> 100% remote, anywhere in India · starts Monday, 4 January 2027 · ' +
+            '<strong style="color:#FFFFFF;">Internship details:</strong> 100% remote, anywhere in India · ' +
             '2-month training phase with a performance-based stipend.' +
           '</p>' +
           '<p style="margin:10px 0 0;font-size:13px;line-height:1.6;color:#FF6A3D;">4ARKS never charges any fee for applying, training or joining.</p>' +
@@ -298,7 +298,7 @@ function sendCareersConfirmation(recipientEmail, fullName, roleName) {
     'Thanks for applying, ' + (fullName || 'there') + '.\n\n' +
     'We have received your application for the ' + (roleName || 'internship') + ' internship at 4ARKS. ' +
     'If you are shortlisted, we will email you a take-home assignment within 3 working days.\n\n' +
-    '100% remote, anywhere in India. Starts Monday, 4 January 2027.\n' +
+    '100% remote, anywhere in India.\n' +
     '4ARKS never charges any fee for applying, training or joining.\n\n' +
     SITE_URL + '/careers | ' + CONTACT_EMAIL;
 

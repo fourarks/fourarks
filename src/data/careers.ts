@@ -12,9 +12,6 @@ export const internship = {
   applyByShort: '13 Dec 2026',
   validThrough: '2026-12-13T23:59',
   datePosted: '2026-11-30',
-  start: 'Monday, 4 January 2027',
-  startShort: '4 January 2027',
-  window: '4 January to 4 March 2027',
 };
 
 export const aboutCompany =
@@ -38,12 +35,12 @@ export const landing = {
     { title: 'Take-home assignment', body: 'Shortlisted candidates get a short task with 48 hours to finish it.' },
     { title: 'Technical interview', body: '45 minutes on a video call, about your assignment.' },
     { title: 'Founder conversation', body: '20 minutes.' },
-    { title: 'Offer and joining', body: 'Joining on Monday, 4 January 2027.' },
+    { title: 'Offer and joining', body: 'Successful candidates receive a formal offer and joining details.' },
   ],
   faqs: [
     { q: 'Is the internship paid?', a: 'The first 2 months are a training phase with a performance-based stipend. Interns who meet their role targets move to a paid role, with salary based on performance.' },
     { q: 'Do I need to pay any fee?', a: 'No. 4ARKS never charges any fee for applying, training or joining.' },
-    { q: 'Can I apply if I am still in college?', a: 'Yes, if you can work full-time from 4 January to 4 March 2027. Final-year students and fresh graduates are preferred.' },
+    { q: 'Can I apply if I am still in college?', a: 'Yes, if you can work full-time for the full 2-month internship. Final-year students and fresh graduates are preferred.' },
     { q: 'Is it work from home?', a: 'Yes. The internship is 100% remote, and you can work from anywhere in India.' },
     { q: 'Do I need prior experience?', a: 'You do not need a previous job, but you must be skilled. Show at least one real project you built yourself; applications without one are not considered.' },
     { q: 'What are the working hours?', a: 'About 6–8 hours a day, Monday to Saturday, with flexible timings.' },
@@ -54,7 +51,6 @@ export const internshipDetails = [
   ['Location', '100% remote, work from home, anywhere in India'],
   ['Duration', '2-month training phase, then a performance review'],
   ['Stipend', 'Performance-based during training; paid role with salary based on performance after that'],
-  ['Start date', internship.start],
   ['Hours', 'About 6–8 hours a day, Monday to Saturday'],
   ['Perks', 'Certificate, letter of recommendation, founder mentorship, Pre-Placement Offer (PPO)'],
   ['No fees', '4ARKS never charges any fee for applying, training or joining.'],
@@ -107,7 +103,7 @@ export const roles: Role[] = [
     howToApply: 'Click Apply Now and share your resume and GitHub link. Shortlisted candidates receive a 48-hour take-home assignment. Applications close on 13 December 2026.',
     identifier: '4ARKS-INT-FS-01',
     schemaDescription:
-      '<p>4ARKS is hiring a Full Stack Developer Intern for a 100% remote internship, open to candidates anywhere in India. You will build web applications and business software for clients across industries using React, Node.js and SQL.</p><ul><li>Build REST APIs and database schemas</li><li>Connect React screens to the backend</li><li>Integrate WhatsApp, payment and Google APIs</li></ul><p>2-month training phase with a performance-based stipend, then a paid role based on performance. Starts 4 January 2027.</p>',
+      '<p>4ARKS is hiring a Full Stack Developer Intern for a 100% remote internship, open to candidates anywhere in India. You will build web applications and business software for clients across industries using React, Node.js and SQL.</p><ul><li>Build REST APIs and database schemas</li><li>Connect React screens to the backend</li><li>Integrate WhatsApp, payment and Google APIs</li></ul><p>2-month training phase with a performance-based stipend, then a paid role based on performance.</p>',
     needs: { github: true, portfolio: false },
   },
   {
@@ -137,7 +133,7 @@ export const roles: Role[] = [
     howToApply: 'Click Apply Now and share your resume and your GitHub link or an AI project you built. Shortlisted candidates receive a 48-hour take-home assignment. Applications close on 13 December 2026.',
     identifier: '4ARKS-INT-AI-01',
     schemaDescription:
-      '<p>4ARKS is hiring an AI/ML Engineer Intern for a 100% remote internship, open to candidates anywhere in India. You will build AI features for live business software in Python: LLM-powered features, machine learning models on business data and automations.</p><ul><li>Build generative AI features with LLM APIs</li><li>Train ML models such as lead scoring</li><li>Build RAG features and automation workflows</li></ul><p>2-month training phase with a performance-based stipend, then a paid role based on performance. Starts 4 January 2027.</p>',
+      '<p>4ARKS is hiring an AI/ML Engineer Intern for a 100% remote internship, open to candidates anywhere in India. You will build AI features for live business software in Python: LLM-powered features, machine learning models on business data and automations.</p><ul><li>Build generative AI features with LLM APIs</li><li>Train ML models such as lead scoring</li><li>Build RAG features and automation workflows</li></ul><p>2-month training phase with a performance-based stipend, then a paid role based on performance.</p>',
     needs: { github: true, portfolio: false },
   },
   {
@@ -168,7 +164,7 @@ export const roles: Role[] = [
     howToApply: 'Click Apply Now and share your resume, portfolio link and GitHub link. Shortlisted candidates receive a 48-hour take-home assignment. Applications close on 13 December 2026.',
     identifier: '4ARKS-INT-UX-01',
     schemaDescription:
-      '<p>4ARKS is hiring a UI/UX & Frontend Developer Intern for a 100% remote internship, open to candidates anywhere in India. You will design screens in Figma and build them in React for live business software.</p><ul><li>Design user flows and high-fidelity screens in Figma</li><li>Build responsive React components connected to APIs</li><li>Create and maintain a design system</li></ul><p>2-month training phase with a performance-based stipend, then a paid role based on performance. Starts 4 January 2027.</p>',
+      '<p>4ARKS is hiring a UI/UX & Frontend Developer Intern for a 100% remote internship, open to candidates anywhere in India. You will design screens in Figma and build them in React for live business software.</p><ul><li>Design user flows and high-fidelity screens in Figma</li><li>Build responsive React components connected to APIs</li><li>Create and maintain a design system</li></ul><p>2-month training phase with a performance-based stipend, then a paid role based on performance.</p>',
     needs: { github: false, portfolio: true },
   },
 ];
