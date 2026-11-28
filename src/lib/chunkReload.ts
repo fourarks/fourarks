@@ -32,8 +32,26 @@ export function reloadOnce(): boolean {
   return true;
 }
 
+const pageFactories: (() => Promise<unknown>)[] = [];
+
+/**
+ * Downloads every page's script in the background once the browser is idle, so
+ * the first click on any link opens the page instantly instead of waiting for its
+ * chunk (~56 kB gzipped for all pages). Skipped on data-saver / 2G connections.
+ */
+export function prefetchPages() {
+  if (typeof window === 'undefined') return;
+  const conn = (navigator as unknown as { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  if (conn?.saveData || /(^|-)2g$/.test(conn?.effectiveType || '')) return;
+  const run = () => pageFactories.forEach((f) => f().catch(() => {}));
+  const idle = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => void }).requestIdleCallback;
+  if (idle) idle(run, { timeout: 4000 });
+  else setTimeout(run, 2500);
+}
+
 /** React.lazy that reloads the page (once) when the page's chunk can't be loaded. */
 export function lazyPage<T extends ComponentType<any>>(factory: () => Promise<{ default: T }>) {
+  pageFactories.push(factory);
   return lazy(() =>
     factory()
       .then((m) => {

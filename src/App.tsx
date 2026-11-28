@@ -3,7 +3,7 @@ import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import Home from './pages/Home';
 import { markHydrated } from './lib/hydration';
-import { lazyPage } from './lib/chunkReload';
+import { lazyPage, prefetchPages } from './lib/chunkReload';
 
 const AppsHub = lazyPage(() => import('./pages/apps/AppsHub'));
 const Syncic = lazyPage(() => import('./pages/apps/Syncic'));
@@ -64,6 +64,9 @@ function App() {
 
   React.useEffect(() => {
     markHydrated();
+    // Warm up the other pages' scripts in the background so links open instantly.
+    window.addEventListener('load', prefetchPages, { once: true });
+    if (document.readyState === 'complete') prefetchPages();
   }, []);
 
   React.useEffect(() => {
