@@ -14,68 +14,68 @@ Descriptor: Less busywork. More business.
 For coaching institutes and ed-tech teams. Captures every student enquiry, reminds counsellors
 to follow up, tracks counsellors, shows fees and batches, and sends WhatsApp messages.
 Status: live.
-URL: https://fourarks.live/apps/syncic
+URL: https://www.fourarks.live/apps/syncic
 
 ### Dsync — real estate CRM
 For builders, developers and brokers. Lead capture from portals and ads, site-visit scheduling,
 follow-up reminders, inventory view and team tracking.
 Status: coming soon.
-URL: https://fourarks.live/apps/dsync
+URL: https://www.fourarks.live/apps/dsync
 
 ### RentDesk — car and bike rental software
 For car and bike rental agencies. Booking calendar, vehicle availability, customer documents,
 payments and deposits, and return reminders.
 Status: live.
-URL: https://fourarks.live/apps/rentdesk
+URL: https://www.fourarks.live/apps/rentdesk
 
 ### Apply Pilot — job applications for students (beta)
 For college students and freshers: job matching, auto form-fill, CV tailored per job, and an
 application tracker.
-URL: https://fourarks.live/apps/apply-pilot
+URL: https://www.fourarks.live/apps/apply-pilot
 
 ## 4ARKS Custom (project fee + yearly care plan; client owns the code)
 
 Process: workflow study → blueprint → build with weekly demos → launch and training → care plan.
 Handover: full codebase, admin access, documentation, team training, 30–60 days of free fixes.
 
-- AI CRMs & ERPs: https://fourarks.live/custom/crm-erp
-- WhatsApp & voice agents: https://fourarks.live/custom/ai-agents
-- Workflow automation: https://fourarks.live/custom/automation
-- Web & mobile apps: https://fourarks.live/custom/web-apps
-- Institutions & government: https://fourarks.live/custom/institutions
+- AI CRMs & ERPs: https://www.fourarks.live/custom/crm-erp
+- WhatsApp & voice agents: https://www.fourarks.live/custom/ai-agents
+- Workflow automation: https://www.fourarks.live/custom/automation
+- Web & mobile apps: https://www.fourarks.live/custom/web-apps
+- Institutions & government: https://www.fourarks.live/custom/institutions
 
 ## 4ARKS Growth (monthly retainer)
 
 Sold as monthly retainers, mainly as add-ons to Apps and Custom clients. A free growth audit
 (Google profile, reviews, website speed, social presence) is sent on WhatsApp within 48 hours.
 
-- Growth overview: https://fourarks.live/growth
-- SEO & GEO (Google and AI-search visibility): https://fourarks.live/growth/seo-geo
-- Social media (Instagram, Facebook, LinkedIn): https://fourarks.live/growth/social-media
-- Performance ads (Google and Meta, lead tracking into CRM): https://fourarks.live/growth/ads
-- Branding & design: https://fourarks.live/growth/branding
+- Growth overview: https://www.fourarks.live/growth
+- SEO & GEO (Google and AI-search visibility): https://www.fourarks.live/growth/seo-geo
+- Social media (Instagram, Facebook, LinkedIn): https://www.fourarks.live/growth/social-media
+- Performance ads (Google and Meta, lead tracking into CRM): https://www.fourarks.live/growth/ads
+- Branding & design: https://www.fourarks.live/growth/branding
 
 ## Industries
 
-- Real estate (Dsync): https://fourarks.live/industries/real-estate
-- Coaching & ed-tech (Syncic): https://fourarks.live/industries/coaching
-- Car & bike rentals (RentDesk): https://fourarks.live/industries/rentals
-- Restaurants, cafés & retail: https://fourarks.live/industries/restaurants-retail
-- Clinics & healthcare: https://fourarks.live/industries/clinics
-- Hotels, resorts & venues: https://fourarks.live/industries/hospitality
+- Real estate (Dsync): https://www.fourarks.live/industries/real-estate
+- Coaching & ed-tech (Syncic): https://www.fourarks.live/industries/coaching
+- Car & bike rentals (RentDesk): https://www.fourarks.live/industries/rentals
+- Restaurants, cafés & retail: https://www.fourarks.live/industries/restaurants-retail
+- Clinics & healthcare: https://www.fourarks.live/industries/clinics
+- Hotels, resorts & venues: https://www.fourarks.live/industries/hospitality
 
 ## Key URLs
 
-- Home: https://fourarks.live/
-- Apps: https://fourarks.live/apps
-- Custom software: https://fourarks.live/custom
-- Pricing: https://fourarks.live/pricing
-- Book a free demo: https://fourarks.live/demo
-- About: https://fourarks.live/about
-- Careers: https://fourarks.live/careers
-- Blog: https://fourarks.live/blog
-- Partners (reseller & agency programme): https://fourarks.live/partners
-- Contact: https://fourarks.live/contact
+- Home: https://www.fourarks.live/
+- Apps: https://www.fourarks.live/apps
+- Custom software: https://www.fourarks.live/custom
+- Pricing: https://www.fourarks.live/pricing
+- Book a free demo: https://www.fourarks.live/demo
+- About: https://www.fourarks.live/about
+- Careers: https://www.fourarks.live/careers
+- Blog: https://www.fourarks.live/blog
+- Partners (reseller & agency programme): https://www.fourarks.live/partners
+- Contact: https://www.fourarks.live/contact
 
 ## Contact
 

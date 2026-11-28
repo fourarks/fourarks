@@ -95,4 +95,4 @@ Allow: /
 # SITEMAPS
 # ─────────────────────────────────────────────────────────────────
 
-Sitemap: https://fourarks.live/sitemap.xml
+Sitemap: https://www.fourarks.live/sitemap.xml

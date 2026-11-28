@@ -8,7 +8,7 @@
  */
 export const SITE = {
   name: '4ARKS',
-  url: 'https://fourarks.live',
+  url: 'https://www.fourarks.live',
   brandLine: 'Creative. Technology. Growth.',
   descriptor: 'Less busywork. More business.',
   positioning: '4ARKS builds AI-native software that runs the daily work of Indian businesses, ready to use or built around you.',
