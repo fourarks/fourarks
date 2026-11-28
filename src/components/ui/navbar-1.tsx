@@ -73,7 +73,7 @@ const Navbar1 = () => {
   return (
     <header className="fixed top-0 inset-x-0 z-50 flex justify-center px-4 pt-5 md:pt-7 pointer-events-none">
       <div
-        className={`pointer-events-auto relative w-full max-w-[920px] flex items-center justify-between rounded-full pl-5 pr-2 py-2 transition-all duration-300 ${
+        className={`pointer-events-auto relative w-full max-w-full lg:w-auto flex items-center justify-between gap-4 lg:gap-5 xl:gap-7 rounded-full pl-5 pr-2 py-2 transition-all duration-300 ${
           scrolled
             ? 'bg-white/85 backdrop-blur-xl border border-dark/[0.06] shadow-[0_12px_32px_-12px_rgba(14,14,14,0.18)]'
             : 'bg-white/60 backdrop-blur-md border border-white/70'
@@ -88,7 +88,7 @@ const Navbar1 = () => {
           </span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-0.5" aria-label="Main">
+        <nav className="hidden lg:flex items-center gap-0.5 whitespace-nowrap" aria-label="Main">
           {navItems.map((item) =>
             item.items ? (
               <div key={item.name} className="relative" onMouseEnter={() => enter(item.name)} onMouseLeave={leave}>
@@ -145,8 +145,11 @@ const Navbar1 = () => {
           )}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <Link to="/demo" className="hidden sm:inline-flex fa-btn fa-btn-dark fa-btn-sm">Book a free demo</Link>
+        <div className="flex items-center gap-2 shrink-0">
+          {/* visibility on a wrapper: .fa-btn sets display itself and would override `hidden` */}
+          <span className="hidden sm:inline-flex">
+            <Link to="/demo" className="fa-btn fa-btn-dark fa-btn-sm">Book a free demo</Link>
+          </span>
           <a
             href={whatsappLink()}
             target="_blank"
