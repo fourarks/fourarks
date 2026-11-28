@@ -39,6 +39,7 @@ const navItems: NavItem[] = [
   // Work joins the menu once the first approved case study is added (src/data/work.ts).
   ...(caseStudies.length ? [{ name: 'Work', path: '/work' }] : []),
   { name: 'About', path: '/about' },
+  { name: 'Careers', path: '/careers' },
 ];
 
 const Navbar1 = () => {

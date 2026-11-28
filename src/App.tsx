@@ -35,6 +35,9 @@ const Branding = lazy(() => import('./pages/growth/Branding'));
 const PricingPage = lazy(() => import('./pages/PricingPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const CareersPage = lazy(() => import('./pages/Careers'));
+const FullStackIntern = lazy(() => import('./pages/careers/FullStackIntern'));
+const AiMlIntern = lazy(() => import('./pages/careers/AiMlIntern'));
+const UiUxIntern = lazy(() => import('./pages/careers/UiUxIntern'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const DemoPage = lazy(() => import('./pages/DemoPage'));
 const ThankYouPage = lazy(() => import('./pages/ThankYouPage'));
@@ -107,6 +110,9 @@ function App() {
           <Route path="/partners" element={<PartnersPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/careers" element={<CareersPage />} />
+          <Route path="/careers/full-stack-developer-intern" element={<FullStackIntern />} />
+          <Route path="/careers/ai-ml-engineer-intern" element={<AiMlIntern />} />
+          <Route path="/careers/ui-ux-frontend-developer-intern" element={<UiUxIntern />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/demo" element={<DemoPage />} />
           <Route path="/thank-you" element={<ThankYouPage />} />
