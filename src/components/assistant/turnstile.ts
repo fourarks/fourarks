@@ -33,6 +33,7 @@ export async function proveHuman(box: HTMLElement | null, onCheckbox: (shown: bo
     if (!t) return '';
     return await new Promise<string>((resolve) => {
       let id = '';
+      let errors = 0;
       const done = (token: string) => {
         clearTimeout(timer);
         onCheckbox(false);
@@ -48,7 +49,12 @@ export async function proveHuman(box: HTMLElement | null, onCheckbox: (shown: bo
         theme: 'light',
         'before-interactive-callback': () => onCheckbox(true),
         callback: done,
-        'error-callback': () => (done(''), true),
+        // Cloudflare retries by itself, so one error isn't the end. 110xxx and 400xxx are setup errors that can't recover.
+        'error-callback': (code: string) => {
+          console.warn('Assistant bot check error', code);
+          if (++errors >= 3 || /^(110|400)/.test(String(code))) done('');
+          return true;
+        },
         'timeout-callback': () => done(''),
       });
     });
