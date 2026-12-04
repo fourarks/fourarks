@@ -27,7 +27,21 @@ const localApi = (): Plugin => ({
   },
 });
 
-export default defineConfig({
+/**
+ * The Turnstile site key is public, so the browser code needs it. Vercel won't save a VITE_ name
+ * as a secret, so it is stored as TURNSTILE_SITE_KEY. Site keys are 24 characters and secret keys
+ * are 35: anything that isn't site-key sized is left out, so swapped values can't leak the secret.
+ */
+const siteKey = (mode: string) => {
+  const env = loadEnv(mode, process.cwd(), '');
+  const key = (env.VITE_TURNSTILE_SITE_KEY || env.TURNSTILE_SITE_KEY || '').trim();
+  if (/^\dx[\w-]{20,26}$/.test(key)) return key;
+  console.warn(key ? 'Assistant: TURNSTILE_SITE_KEY is not a site key. Was it swapped with the secret key?' : 'Assistant: no TURNSTILE_SITE_KEY, AI answers will be off.');
+  return '';
+};
+
+export default defineConfig(({ mode }) => ({
+  define: { 'import.meta.env.VITE_TURNSTILE_SITE_KEY': JSON.stringify(siteKey(mode)) },
   plugins: [react(), tailwindcss(), localApi()],
   resolve: {
     alias: {
@@ -46,4 +60,4 @@ export default defineConfig({
     // Bundled into the prerender build: these packages use import styles plain Node can't load.
     noExternal: []
   }
-});
+}));
