@@ -33,7 +33,7 @@ function setup(over = {}) {
   const handle = createHandler({
     env: ENV,
     count: async (keys) => keys.map(({ key }) => { seen.keys.push(key); counts.set(key, (counts.get(key) || 0) + 1); return counts.get(key); }),
-    verifyHuman: async (t) => { seen.human++; return t === 'good'; },
+    verifyHuman: async (t) => { seen.human++; return t === 'good' || 'rejected'; },
     ask: async (turns) => { seen.asked.push(turns); return { reply: 'Hello', pages: ['/apps/syncic', '/evil'], offerEnquiry: false }; },
     ...over,
   });

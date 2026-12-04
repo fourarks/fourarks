@@ -40,7 +40,7 @@ const count: Deps['count'] = async (keys) => {
 
 const TEST_SECRET = /^[123]x0+A+$/; // Cloudflare's published test keys
 
-const verifyHuman: Deps['verifyHuman'] = async (token, _ip) => {
+const verifyHuman: Deps['verifyHuman'] = async (token) => {
   const secret = env.TURNSTILE_SECRET_KEY!;
   const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
     method: 'POST',
@@ -48,10 +48,15 @@ const verifyHuman: Deps['verifyHuman'] = async (token, _ip) => {
     body: JSON.stringify({ secret, response: token }),
     signal: AbortSignal.timeout(5000),
   });
-  const data = (await res.json()) as { success?: boolean; hostname?: string; action?: string };
-  if (!data.success) return false;
-  if (TEST_SECRET.test(secret)) return !env.VERCEL; // test keys let everyone through, so never on the live site
-  return data.action === 'assistant' && allowedHosts(env).includes(data.hostname || '');
+  const data = (await res.json()) as { success?: boolean; hostname?: string; action?: string; 'error-codes'?: string[] };
+  if (!data.success) {
+    const codes = data['error-codes'] || [];
+    console.error('assistant: bot check refused', codes.join());
+    return codes.some((c) => c.endsWith('input-secret')) ? 'secret-key' : codes.includes('timeout-or-duplicate') ? 'expired' : 'rejected';
+  }
+  if (TEST_SECRET.test(secret)) return env.VERCEL ? 'test-key' : true; // test keys let everyone through, so never on the live site
+  if (data.action !== 'assistant') return 'action';
+  return allowedHosts(env).includes(data.hostname || '') || 'hostname';
 };
 
 const handle = createHandler({ env, count, verifyHuman, ask: (turns, page) => askAi(env.GROQ_API_KEY!, turns, page) });

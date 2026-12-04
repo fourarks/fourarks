@@ -20,7 +20,8 @@ export interface Deps {
   env: Record<string, string | undefined>;
   /** Adds one to each counter and returns the new totals. Must throw if the store is unavailable. */
   count(keys: { key: string; seconds: number }[]): Promise<number[]>;
-  verifyHuman(token: string, ip: string): Promise<boolean>;
+  /** true, or a short reason code that is safe to show. */
+  verifyHuman(token: string): Promise<true | string>;
   ask(turns: Turn[], page: string): Promise<AiReply>;
 }
 
@@ -34,13 +35,13 @@ const buttons = (paths: string[]) =>
   });
 
 /** Answer without AI: point to the pages that match the question. */
-function searchReply(message: string, why: 'offline' | 'limit', state?: string) {
+function searchReply(message: string, why: 'offline' | 'limit', code = '', state?: string) {
   const pages = buttons(findSections(message, 3).map((s) => s.path));
   const start = why === 'limit' ? 'You’ve reached the limit for typed answers for now. ' : '';
   const reply = pages.length
     ? `${start}These pages should help. You can also send an enquiry and our team will reply on WhatsApp.`
     : `${start}I can’t answer that one right now. Send an enquiry and our team will reply on WhatsApp.`;
-  return json(200, { reply, pages, offerEnquiry: true, mode: why, ...(state ? { state } : {}) });
+  return json(200, { reply, pages, offerEnquiry: true, mode: why, ...(code ? { code } : {}), ...(state ? { state } : {}) });
 }
 
 async function readBody(req: Request): Promise<string | null> {
@@ -86,7 +87,7 @@ export function createHandler({ env, count, verifyHuman, ask }: Deps) {
       // Not fully set up: never run the AI with a protection missing.
       const key = env.GROQ_API_KEY;
       const human = env.TURNSTILE_SECRET_KEY;
-      if (!key || !human) return searchReply(message, 'offline');
+      if (!key || !human) return searchReply(message, 'offline', 'setup');
       const secret = createHmac('sha256', key).update(`chat-state:${human}`).digest('hex');
 
       const ip = clientIp(req.headers);
@@ -99,7 +100,8 @@ export function createHandler({ env, count, verifyHuman, ask }: Deps) {
 
         if (!state) {
           const token = typeof body.human === 'string' ? body.human.slice(0, 2048) : '';
-          if (!token || !(await verifyHuman(token, ip))) return json(401, { error: 'human' });
+          const person = token ? await verifyHuman(token) : 'missing';
+          if (person !== true) return json(401, { error: 'human', code: person });
           state = { sid: randomUUID(), exp: Date.now() + CHAT_MS, turns: [] };
         }
 
@@ -110,10 +112,10 @@ export function createHandler({ env, count, verifyHuman, ask }: Deps) {
         if (chat > LIMITS.perChat || day > LIMITS.perDay) return searchReply(message, 'limit');
         // Counted last, so a visitor who is already over their own limit can't use up everyone's.
         const [site] = await count([{ key: `s:${new Date().toISOString().slice(0, 10)}`, seconds: 86400 }]);
-        if (site > LIMITS.siteDay) return searchReply(message, 'offline');
+        if (site > LIMITS.siteDay) return searchReply(message, 'offline', 'site-limit');
       } catch (err) {
         console.error('assistant: protection unavailable', (err as Error)?.name);
-        return searchReply(message, 'offline');
+        return searchReply(message, 'offline', 'checks');
       }
 
       const turns: Turn[] = [...state.turns, { role: 'user', content: maskPersonal(message) }];
@@ -121,8 +123,9 @@ export function createHandler({ env, count, verifyHuman, ask }: Deps) {
       try {
         answer = await ask(turns, page);
       } catch (err) {
-        console.error('assistant: AI unavailable', (err as { status?: number })?.status || (err as Error)?.name);
-        return searchReply(message, 'offline', signState(state, secret));
+        const status = Number((err as { status?: number })?.status) || 0; // number only, never the message
+        console.error('assistant: AI unavailable', status || (err as Error)?.name);
+        return searchReply(message, 'offline', `ai-${status}`, signState(state, secret));
       }
       const next: ChatState = { ...state, turns: [...turns, { role: 'assistant' as const, content: answer.reply }].slice(-KEEP_TURNS) };
       return json(200, { reply: answer.reply, pages: buttons(answer.pages), offerEnquiry: answer.offerEnquiry, mode: 'ai', state: signState(next, secret) });
