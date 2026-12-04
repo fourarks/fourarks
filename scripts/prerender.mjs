@@ -11,13 +11,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { writeKnowledge } from './build-knowledge.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const routes = JSON.parse(fs.readFileSync(path.join(root, 'scripts', 'routes.json'), 'utf8'));
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
-const { render } = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href);
+const { render, ...data } = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href);
+const heads = {}; // route → head HTML, reused for the assistant's knowledge
 
 const stripHead = (html) =>
   html
@@ -97,6 +99,7 @@ function preloadsFor(route) {
 async function write(route, file) {
   try {
     const { html, head } = await render(route);
+    heads[route] = head;
     const preload = preloadsFor(route);
     const out = base
       .replace('</head>', `    ${head}${preload ? `\n    ${preload}` : ''}\n</head>`)
@@ -116,6 +119,8 @@ for (const route of routes) {
   await write(route, route === '/' ? 'index.html' : `${route.slice(1)}.html`);
 }
 await write('/404', '404.html');
+
+if (!failures) writeKnowledge({ root, heads, data });
 
 fs.rmSync(path.join(root, 'dist-ssr'), { recursive: true, force: true });
 if (failures) {

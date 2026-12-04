@@ -12,7 +12,7 @@ import { SITE } from '../data/site';
  * payment-gateway requirements), then set LEGAL_REVIEWED = true to hide the notice.
  */
 const LEGAL_REVIEWED = false;
-const UPDATED = '27 November 2026';
+const UPDATED = '4 December 2026';
 
 type Doc = { title: string; seo: string; intro: string; sections: { h: string; p: string[] }[] };
 const contact = `${SITE.email} or WhatsApp ${SITE.whatsappDisplay}`;
@@ -27,6 +27,7 @@ const docs: Record<'privacy' | 'terms' | 'refund', Doc> = {
       { h: 'How we use it', p: ['To reply to you, arrange demos and calls, and provide the services you sign up for.', 'To run, secure and improve our apps and website.', 'We do not sell your personal data.'] },
       { h: 'Data in our apps', p: ['Your business owns the data it stores in our apps. We process it only to provide the service, and you can ask us to export or delete it when you stop using the app.'] },
       { h: 'Sharing', p: ['We use trusted providers for hosting, messaging (including WhatsApp Business), email and analytics. They process data only on our instructions.', 'We may disclose data where the law requires it.'] },
+      { h: 'Website assistant', p: ['Questions you type into the assistant are sent to an AI provider (Groq) to write the reply. Phone numbers and email addresses in those questions are removed automatically first, but please don’t share sensitive information there.', 'We don’t save these conversations on our servers. Your browser remembers them until you close the tab. If you send an enquiry through the assistant, those details are saved like any other form and are not sent to the AI provider.', 'To prevent misuse, we use a Cloudflare security check and count requests using a scrambled form of your internet address, kept for up to one day.'] },
       { h: 'Security and retention', p: ['We use access controls, encryption and backups to protect data. We keep personal data only as long as needed for the purposes above or as required by law.'] },
       { h: 'Your rights', p: [`You can ask to access, correct or delete your personal data, or withdraw consent, by contacting us at ${contact}.`] },
     ],

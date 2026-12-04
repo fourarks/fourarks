@@ -30,3 +30,10 @@ export async function render(url: string): Promise<{ html: string; head: string 
   const h = takeSsrHead();
   return { html, head: h ? headToHtml(h) : '' };
 }
+
+/** Public content handed to scripts/build-knowledge.mjs for the AI assistant. */
+export { SITE } from './data/site';
+export { products } from './data/products';
+export { solutions, customProcess, handover } from './data/solutions';
+export { industries } from './data/industries';
+export { roles, internshipDetails, applicationsOpen } from './data/careers';

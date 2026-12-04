@@ -933,5 +933,7 @@ select.form-input {
 .fa-float { animation: fa-float 6s ease-in-out infinite; }
 @keyframes fa-spin-slow { to { transform: rotate(360deg); } }
 .fa-spin-slow { animation: fa-spin-slow 60s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .fa-float, .fa-spin-slow { animation: none; } }
+@keyframes fa-asst-in { from { opacity: 0; transform: translateY(12px); } }
+.fa-asst-in { animation: fa-asst-in 0.28s ease-out; }
+@media (prefers-reduced-motion: reduce) { .fa-float, .fa-spin-slow, .fa-asst-in { animation: none; } }
 

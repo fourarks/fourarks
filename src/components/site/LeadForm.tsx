@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Check, Loader2 } from 'lucide-react';
 import { BUSINESS_TYPES, SITE } from '../../data/site';
 import { useMounted } from '../../lib/hydration';
+import { isPhone, submitLead } from '../../lib/submitLead';
 
 /**
  * The one lead form used across the site. Per the website plan it asks for
@@ -37,7 +38,7 @@ const LeadForm: React.FC<{
     e.preventDefault();
     const errs: Record<string, string> = {};
     if (f.name.trim().length < 2) errs.name = 'Please enter your name.';
-    if (!/^[+\d][\d\s-]{8,15}$/.test(f.whatsapp.trim())) errs.whatsapp = 'Please enter a valid WhatsApp number.';
+    if (!isPhone(f.whatsapp)) errs.whatsapp = 'Please enter a valid WhatsApp number.';
     if (!f.business) errs.business = 'Please choose your business type.';
     setErrors(errs);
     if (Object.keys(errs).length) return;
@@ -56,23 +57,13 @@ const LeadForm: React.FC<{
             challenge: f.message,
             preferredContact: 'WhatsApp',
           };
-    try {
-      const res = await fetch(import.meta.env.VITE_CONTACT_WEBHOOK || '', {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      if (res.ok && data.result === 'success') {
-        if (goToThankYou) {
-          navigate('/thank-you', { state: { formData: { contactName: f.name, preferredContact: 'WhatsApp', kind } } });
-        } else {
-          setStatus('success');
-          setF({ name: '', whatsapp: '', business: '', interest: product, message: '' });
-        }
-      } else setStatus('error');
-    } catch {
+    if (!(await submitLead(payload))) {
       setStatus('error');
+    } else if (goToThankYou) {
+      navigate('/thank-you', { state: { formData: { contactName: f.name, preferredContact: 'WhatsApp', kind } } });
+    } else {
+      setStatus('success');
+      setF({ name: '', whatsapp: '', business: '', interest: product, message: '' });
     }
   };
 

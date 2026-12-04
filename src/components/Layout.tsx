@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowUp, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { Toaster } from 'sonner';
@@ -7,6 +7,12 @@ import { SITE, whatsappLink } from '../data/site';
 import { businessProducts, products } from '../data/products';
 import { caseStudies } from '../data/work';
 import { solutions } from '../data/solutions';
+import { useMounted } from '../lib/hydration';
+
+/* Loaded after the page is ready. If it can't load, the site carries on without it. */
+const LazyAssistant = lazy(() => import('./assistant/Assistant').catch(() => ({ default: () => null })));
+const AssistantMount: React.FC = () =>
+  useMounted() ? <Suspense fallback={null}><LazyAssistant /></Suspense> : null;
 
 const socials = [
   { label: 'Instagram', href: SITE.social.instagram },
@@ -140,6 +146,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     <main className="grow">{children}</main>
     <Footer />
     <WhatsAppButton />
+    <AssistantMount />
     <Toaster position="top-center" richColors closeButton />
   </div>
 );

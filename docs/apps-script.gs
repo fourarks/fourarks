@@ -13,7 +13,9 @@
  *    so numbers were not being saved. Both are read now.
  *  - careers: new internship fields; the resume PDF (sent as base64) is saved to Drive
  *    and its link goes in the sheet; branded confirmation email with the new wording.
- *  - getStarted: new "Lead type" column (demo / strategy / growth / applypilot-beta).
+ *  - getStarted: new "Lead type" column (demo / strategy / growth / applypilot-beta / assistant).
+ *  - Security: text from visitors can no longer run as a spreadsheet formula, and error
+ *    details are no longer sent back to the browser.
  */
 
 // Optional: paste a Drive folder ID here. If left empty, a folder named
@@ -75,7 +77,7 @@ function columnsFor(sheetName) {
       ['Referral source', v('referralSource')],
       ['Additional notes', v('additionalNotes')],
       // new
-      ['Lead type', v('leadType')], // demo | strategy | growth | applypilot-beta
+      ['Lead type', v('leadType')], // demo | strategy | growth | applypilot-beta | assistant
     ];
   }
 
@@ -154,7 +156,7 @@ function doPost(e) {
     var sheet = doc.getSheetByName(sheetName) || doc.insertSheet(sheetName);
     var cols = columnsFor(sheetName);
     ensureHeaders(sheet, cols.map(function (c) { return c[0]; }));
-    sheet.appendRow(cols.map(function (c) { return c[1](data, timestamp); }));
+    sheet.appendRow(cols.map(function (c) { return plainText(c[1](data, timestamp)); }));
     lock.releaseLock();
 
     // 4. Confirmation email (careers only)
@@ -170,8 +172,21 @@ function doPost(e) {
     return json({ result: 'success' });
   } catch (error) {
     try { lock.releaseLock(); } catch (ignore) {}
-    return json({ result: 'error', error: error.toString() });
+    console.error('Submission failed: ' + error);
+    var tooBig = String(error).indexOf('larger than 5 MB') !== -1;
+    return json({ result: 'error', error: tooBig ? 'Resume is larger than 5 MB.' : 'Could not save this submission.' });
   }
+}
+
+/*
+ * Visitors control this text. Without the leading apostrophe, something like
+ * =IMPORTXML(...) would run as a formula and could send sheet data to an outsider.
+ * Sheets hides the apostrophe and shows the text as typed.
+ */
+function plainText(value) {
+  if (value == null || value instanceof Date) return value || '';
+  var s = String(value).slice(0, 5000);
+  return /^[\s]*[=+\-@]/.test(s) ? "'" + s : s;
 }
 
 /* Saves the base64 PDF to Drive and returns its link ('' if none was sent). */

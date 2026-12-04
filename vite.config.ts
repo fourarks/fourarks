@@ -1,10 +1,34 @@
 import path from "path";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
+/** Runs api/chat.ts during `npm run dev`, as Vercel does on the live site. Reads keys from .env.local. */
+const localApi = (): Plugin => ({
+  name: 'local-api',
+  apply: 'serve',
+  configureServer(server) {
+    const env = loadEnv(server.config.mode, process.cwd(), '');
+    for (const k of ['GROQ_API_KEY', 'TURNSTILE_SECRET_KEY']) if (env[k]) process.env[k] = env[k];
+    server.middlewares.use('/api/chat', async (req, res) => {
+      const chunks: Buffer[] = [];
+      for await (const c of req) chunks.push(c as Buffer);
+      const { POST } = await server.ssrLoadModule('/api/chat.ts');
+      const out: Response = await POST(
+        new Request('http://localhost/api/chat', {
+          method: req.method,
+          headers: Object.entries(req.headers).filter((h): h is [string, string] => typeof h[1] === 'string'),
+          body: req.method === 'GET' || req.method === 'HEAD' ? undefined : Buffer.concat(chunks),
+        })
+      );
+      res.writeHead(out.status, Object.fromEntries(out.headers));
+      res.end(await out.text());
+    });
+  },
+});
+
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), localApi()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
