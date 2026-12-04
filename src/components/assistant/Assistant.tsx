@@ -82,6 +82,7 @@ const Assistant: React.FC = () => {
   const [msgs, setMsgs] = useState<Msg[]>(first.msgs || []);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
+  const [checkbox, setCheckbox] = useState(false);
   const [enquiry, setEnquiry] = useState<Enquiry | null>(null);
   const token = useRef(first.token || '');
   const topic = useRef('');
@@ -131,7 +132,7 @@ const Assistant: React.FC = () => {
   useEffect(() => {
     const el = logRef.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [msgs, open, busy, enquiry?.step]);
+  }, [msgs, open, busy, checkbox, enquiry?.step]);
 
   const go = (path: string) => {
     if (window.matchMedia('(max-width: 639px)').matches) setOpen(false); // the chat covers the page on phones
@@ -206,10 +207,14 @@ const Assistant: React.FC = () => {
         signal: AbortSignal.timeout(40_000),
       });
     try {
-      let res = await post(token.current ? '' : await proveHuman(humanRef.current));
+      let res = await post(token.current ? '' : await proveHuman(humanRef.current, setCheckbox));
       if (res.status === 401 && token.current) {
         token.current = ''; // the chat expired: start a new one
-        res = await post(await proveHuman(humanRef.current));
+        res = await post(await proveHuman(humanRef.current, setCheckbox));
+      }
+      if (res.status === 401) {
+        say({ text: 'I couldn’t confirm you’re a person, so I didn’t answer that. Please ask again and tick the box if it appears.', whatsapp: true });
+        return;
       }
       if (!res.ok) throw new Error(String(res.status));
       const data = await res.json();
@@ -327,7 +332,7 @@ const Assistant: React.FC = () => {
                 </div>
               </div>
             )}
-            {busy && <div className="w-fit rounded-[20px] rounded-tl-md bg-white px-4 py-3 text-[14px] text-dark/55">Finding an answer…</div>}
+            {busy && <div className="w-fit rounded-[20px] rounded-tl-md bg-white px-4 py-3 text-[14px] text-dark/55">{checkbox ? 'Please tick the box below so I can answer.' : 'Finding an answer…'}</div>}
             <div ref={humanRef} />
           </div>
 

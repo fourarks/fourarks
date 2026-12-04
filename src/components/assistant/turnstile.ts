@@ -24,7 +24,7 @@ const load = () =>
     document.head.appendChild(s);
   }));
 
-export async function proveHuman(box: HTMLElement | null): Promise<string> {
+export async function proveHuman(box: HTMLElement | null, onCheckbox: (shown: boolean) => void): Promise<string> {
   const sitekey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
   if (!sitekey || !box) return '';
   try {
@@ -35,15 +35,18 @@ export async function proveHuman(box: HTMLElement | null): Promise<string> {
       let id = '';
       const done = (token: string) => {
         clearTimeout(timer);
+        onCheckbox(false);
         resolve(token);
         setTimeout(() => id && t.remove(id), 0);
       };
-      const timer = setTimeout(() => done(''), 60_000);
+      const timer = setTimeout(() => done(''), 120_000);
       id = t.render(box, {
         sitekey,
         action: 'assistant',
         appearance: 'interaction-only',
         size: 'flexible',
+        theme: 'light',
+        'before-interactive-callback': () => onCheckbox(true),
         callback: done,
         'error-callback': () => (done(''), true),
         'timeout-callback': () => done(''),
