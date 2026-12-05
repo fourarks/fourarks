@@ -4,7 +4,7 @@ import { ArrowUp, ArrowUpRight, MessageCircle, X } from 'lucide-react';
 import { BUSINESS_TYPES, whatsappLink } from '../../data/site';
 import { applicationsOpen } from '../../data/careers';
 import { isPhone, submitLead } from '../../lib/submitLead';
-import { proveHuman } from './turnstile';
+import { lastProblem, proveHuman } from './turnstile';
 
 const POPUP_AFTER_MS = 10_000;
 const MAX_CHARS = 500;
@@ -213,7 +213,9 @@ const Assistant: React.FC = () => {
         res = await post(await proveHuman(humanRef.current, setCheckbox));
       }
       if (res.status === 401) {
-        say({ text: 'I couldn’t confirm you’re a person, so I didn’t answer that. Please ask again and tick the box if it appears, or send an enquiry instead.', enquire: true, whatsapp: true });
+        const why = await res.json().then((d) => String(d?.code || ''), () => '');
+        const code = [why === 'missing' ? lastProblem : '', why].filter(Boolean).join(', ').replace(/[^\w ,-]/g, '').slice(0, 40);
+        say({ text: `I couldn’t confirm you’re a person, so I didn’t answer that. Please ask again and tick the box if it appears, or send an enquiry instead.${code ? ` (Code: ${code})` : ''}`, enquire: true, whatsapp: true });
         return;
       }
       if (!res.ok) throw new Error(String(res.status));
