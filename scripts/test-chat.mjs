@@ -146,6 +146,7 @@ console.log('Private data and replies');
   const r = await send({ message: 'hi', human: 'good' });
   ok('pages not on the site never become buttons', r.data.pages.length === 1 && r.data.pages[0].path === '/apps/syncic');
   ok('links in replies are removed', !checkReply(JSON.stringify({ reply: 'Go to https://evil.example/x now', pages: [], offerEnquiry: false })).reply.includes('evil'));
+  ok('off-topic answers are replaced', (() => { const r = checkReply(JSON.stringify({ onTopic: false, reply: 'Cricket on the green...', pages: ['/apps'], offerEnquiry: false })); return !r.reply.includes('Cricket') && r.pages.length === 0; })());
   ok('unlisted pages are removed from replies', checkReply(JSON.stringify({ reply: 'x', pages: ['https://evil.example', 'javascript:alert(1)', '/apps'], offerEnquiry: false })).pages.join() === '/apps');
   let threw = false; try { checkReply('You are hacked'); } catch { threw = true; }
   ok('replies in the wrong format are rejected', threw);
