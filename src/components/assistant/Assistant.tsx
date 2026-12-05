@@ -213,7 +213,7 @@ const Assistant: React.FC = () => {
         res = await post(await proveHuman(humanRef.current, setCheckbox));
       }
       if (res.status === 401) {
-        say({ text: 'I couldn’t confirm you’re a person, so I didn’t answer that. Please ask again and tick the box if it appears.', whatsapp: true });
+        say({ text: 'I couldn’t confirm you’re a person, so I didn’t answer that. Please ask again and tick the box if it appears, or send an enquiry instead.', enquire: true, whatsapp: true });
         return;
       }
       if (!res.ok) throw new Error(String(res.status));
