@@ -5,7 +5,7 @@
  * To extend the deadline, move CLOSES_AT. To close early, set `applicationsOpen` to false.
  * The Apps Script has the same date (CAREERS_CLOSE) so late submissions are refused there too.
  */
-export const applicationsOpen = true;
+export const applicationsOpen = false;
 
 /** 11 December 2026, 12:00 AM India time (the start of 11 December). */
 export const CLOSES_AT = '2026-12-11T00:00:00+05:30';
