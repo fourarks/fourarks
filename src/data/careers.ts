@@ -1,17 +1,35 @@
 /**
  * Careers content — from "4arks Careers Page: Tech Internships (Website Copy + Form)", 29 Nov 2026.
  *
- * When applications close: set `applicationsOpen` to false (removes the job
- * markup and the form, as Google requires), or move `validThrough`
- * if the deadline is extended.
+ * The form closes by itself at CLOSES_AT (a countdown is shown until then).
+ * To extend the deadline, move CLOSES_AT. To close early, set `applicationsOpen` to false.
+ * The Apps Script has the same date (CAREERS_CLOSE) so late submissions are refused there too.
  */
 export const applicationsOpen = true;
 
+/** 11 December 2026, 12:00 AM India time (the start of 11 December). */
+export const CLOSES_AT = '2026-12-11T00:00:00+05:30';
+export const closesAtMs = Date.parse(CLOSES_AT);
+export const closesLabel = '11 December 2026, 12:00 AM (IST)';
+
+/** Open right now? Uses the visitor's clock, so the form closes at the deadline without a redeploy. */
+export const isApplicationsOpen = (now = Date.now()) => applicationsOpen && now < closesAtMs;
+
 export const internship = {
-  // Deadline is not shown on the pages; it is only used in the JobPosting markup so
-  // Google stops listing the jobs after this date.
-  validThrough: '2026-12-13T23:59',
+  validThrough: CLOSES_AT, // JobPosting markup: Google stops listing the jobs after this
   datePosted: '2026-11-30',
+};
+
+/** Shown in place of the form once applications close. */
+export const afterClose = {
+  title: 'Applications are now closed',
+  lead: 'Thank you to everyone who applied. Our team is now reviewing every application carefully.',
+  steps: [
+    { title: 'Email update', body: 'Every applicant will get an email from us about their application. Please check your inbox, and your spam folder too.' },
+    { title: 'Round 2: Task submission', body: 'Shortlisted applicants will receive a task by email, with clear instructions and a date to submit it.' },
+    { title: 'Round 3: Interview', body: 'Applicants who clear the task will be invited to an interview, online or offline.' },
+  ],
+  end: 'Thank you for your interest in 4ARKS. Keep building, and all the best for the next rounds!',
 };
 
 export const aboutCompany =
@@ -31,10 +49,9 @@ export const landing = {
     { title: 'Get proof of your work', body: 'You receive an internship certificate, a letter of recommendation and real projects for your portfolio.' },
   ],
   hiring: [
-    { title: 'Apply online', body: 'Apply with your resume and GitHub or portfolio link.' },
-    { title: 'Take-home assignment', body: 'Shortlisted candidates get a short task with 48 hours to finish it.' },
-    { title: 'Technical interview', body: '45 minutes on a video call, about your assignment.' },
-    { title: 'Founder conversation', body: '20 minutes.' },
+    { title: 'Round 1: Apply online', body: 'Apply with your resume and GitHub or portfolio link before the deadline.' },
+    { title: 'Round 2: Task submission', body: 'Shortlisted applicants get a task by email and submit it by the given date.' },
+    { title: 'Round 3: Interview', body: 'Applicants who clear the task are interviewed, online or offline.' },
     { title: 'Offer and joining', body: 'Successful candidates receive a formal offer and joining details.' },
   ],
   faqs: [
@@ -100,7 +117,7 @@ export const roles: Role[] = [
       'Good to have: Next.js, Supabase, Docker, Linux basics, QR/barcode libraries.',
     ],
     outcomes: ['Ship at least one complete module, tested and live.', 'Ship at least 3 features or client customisations in our client projects.'],
-    howToApply: 'Click Apply Now and share your resume and GitHub link. Shortlisted candidates receive a 48-hour take-home assignment.',
+    howToApply: 'Click Apply Now and share your resume and GitHub link. Every applicant gets an email update after applications close. Round 2 is a task submission and Round 3 is an online or offline interview.',
     identifier: '4ARKS-INT-FS-01',
     schemaDescription:
       '<p>4ARKS is hiring a Full Stack Developer Intern for a 100% remote internship, open to candidates anywhere in India. You will build web applications and business software for clients across industries using React, Node.js and SQL.</p><ul><li>Build REST APIs and database schemas</li><li>Connect React screens to the backend</li><li>Integrate WhatsApp, payment and Google APIs</li></ul><p>2-month training phase with a performance-based stipend, then a paid role based on performance.</p>',
@@ -130,7 +147,7 @@ export const roles: Role[] = [
       'Good to have: LangChain or LlamaIndex, vector databases (pgvector, Pinecone, Chroma), FastAPI, n8n.',
     ],
     outcomes: ['Ship 2–3 AI features or automations that run in a live product.', 'Document each one with its prompt, model, monthly cost and limits.'],
-    howToApply: 'Click Apply Now and share your resume and your GitHub link or an AI project you built. Shortlisted candidates receive a 48-hour take-home assignment.',
+    howToApply: 'Click Apply Now and share your resume and your GitHub link or an AI project you built. Every applicant gets an email update after applications close. Round 2 is a task submission and Round 3 is an online or offline interview.',
     identifier: '4ARKS-INT-AI-01',
     schemaDescription:
       '<p>4ARKS is hiring an AI/ML Engineer Intern for a 100% remote internship, open to candidates anywhere in India. You will build AI features for live business software in Python: LLM-powered features, machine learning models on business data and automations.</p><ul><li>Build generative AI features with LLM APIs</li><li>Train ML models such as lead scoring</li><li>Build RAG features and automation workflows</li></ul><p>2-month training phase with a performance-based stipend, then a paid role based on performance.</p>',
@@ -161,7 +178,7 @@ export const roles: Role[] = [
       'Portfolio required: at least one app or website that you designed and built.',
     ],
     outcomes: ['Redesign and build the key screens of at least 2 products.', 'Create a shared component library that the whole team uses.'],
-    howToApply: 'Click Apply Now and share your resume, portfolio link and GitHub link. Shortlisted candidates receive a 48-hour take-home assignment.',
+    howToApply: 'Click Apply Now and share your resume, portfolio link and GitHub link. Every applicant gets an email update after applications close. Round 2 is a task submission and Round 3 is an online or offline interview.',
     identifier: '4ARKS-INT-UX-01',
     schemaDescription:
       '<p>4ARKS is hiring a UI/UX & Frontend Developer Intern for a 100% remote internship, open to candidates anywhere in India. You will design screens in Figma and build them in React for live business software.</p><ul><li>Design user flows and high-fidelity screens in Figma</li><li>Build responsive React components connected to APIs</li><li>Create and maintain a design system</li></ul><p>2-month training phase with a performance-based stipend, then a paid role based on performance.</p>',
@@ -177,4 +194,4 @@ export const GRAD_YEARS = ['2025', '2026', '2027', '2028', 'Other'];
 export const SKILL_OPTIONS = ['React', 'Node.js', 'Express', 'Next.js', 'PostgreSQL/MySQL', 'MongoDB', 'Python', 'LLM APIs', 'scikit-learn', 'Figma', 'Tailwind CSS', 'Git'];
 export const SOURCE_OPTIONS = ['4ARKS website', 'Internshala', 'Unstop', 'LinkedIn', 'Instagram', 'Friend or college', 'Other'];
 export const THANK_YOU =
-  'Thanks for applying to 4ARKS. If you are shortlisted, we will email you a take-home assignment within 3 working days.';
+  'Thanks for applying to 4ARKS. After applications close, every applicant will get an email update. Shortlisted applicants will receive the Round 2 task by email.';

@@ -5,26 +5,46 @@ import SEO from '../components/SEO'
 import PageHero from '../components/site/PageHero'
 import { Reveal, SectionHeader, FAQSection } from '../components/site/primitives'
 import { ApplicationForm } from '../components/careers/ApplicationForm'
-import { landing, roles, applicationsOpen } from '../data/careers'
+import { ApplicationsClosed, Countdown, useApplicationsOpen } from '../components/careers/Deadline'
+import { landing, roles } from '../data/careers'
 
 const whyIcons = [Rocket, Users, TrendingUp, MapPin, Award]
 
-export const ApplySection: React.FC<{ initialRole?: (typeof roles)[number]['key'] }> = ({ initialRole }) => (
-  <section id="apply" className="fa-section scroll-mt-24">
-    <div className="fa-container max-w-[860px]">
-      <SectionHeader pill="Apply Now" title="Apply for an Internship" lead="One short form for all three roles." className="mb-10" />
-      <Reveal>
-        <div className="fa-card p-6 sm:p-10">
-          {applicationsOpen ? (
-            <ApplicationForm initialRole={initialRole} />
-          ) : (
-            <p className="text-[15px] text-dark/70">Applications for this batch are closed. Please check back for future openings.</p>
-          )}
-        </div>
-      </Reveal>
-    </div>
-  </section>
-)
+export const ApplySection: React.FC<{ initialRole?: (typeof roles)[number]['key'] }> = ({ initialRole }) => {
+  const [open, close] = useApplicationsOpen()
+  return (
+    <section id="apply" className="fa-section scroll-mt-24">
+      <div className="fa-container max-w-[860px]">
+        {open ? (
+          <>
+            <SectionHeader pill="Apply Now" title="Apply for an Internship" lead="One short form for all three roles." className="mb-8" />
+            <Countdown className="mb-6" />
+            <Reveal>
+              <div className="fa-card p-6 sm:p-10">
+                <ApplicationForm initialRole={initialRole} onClosed={close} />
+              </div>
+            </Reveal>
+          </>
+        ) : (
+          <ApplicationsClosed />
+        )}
+      </div>
+    </section>
+  )
+}
+
+/** Countdown under the hero while applications are open. */
+const DeadlineBanner: React.FC = () => {
+  const [open] = useApplicationsOpen()
+  if (!open) return null
+  return (
+    <section className="fa-section !pt-10 !pb-0">
+      <div className="fa-container max-w-[860px]">
+        <Countdown />
+      </div>
+    </section>
+  )
+}
 
 const CareersPage: React.FC = () => (
   <div className="overflow-x-hidden">
@@ -41,6 +61,8 @@ const CareersPage: React.FC = () => (
         </>
       }
     />
+
+    <DeadlineBanner />
 
     <section className="fa-section !pt-16 !pb-10">
       <div className="fa-container max-w-[860px]">
@@ -97,7 +119,7 @@ const CareersPage: React.FC = () => (
     <section className="fa-frame fa-dark-section fa-grain">
       <div className="relative z-[2] fa-container px-5 md:px-8 py-20 md:py-24">
         <SectionHeader pill="Process" title="How we hire" dark className="mb-10" />
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {landing.hiring.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.05}>
               <div className="rounded-[22px] bg-white/[0.04] border border-white/[0.08] p-6 h-full">

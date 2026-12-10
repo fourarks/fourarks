@@ -5,7 +5,7 @@ import SEO from '../../components/SEO'
 import PageHero from '../../components/site/PageHero'
 import { Reveal } from '../../components/site/primitives'
 import { ApplySection } from '../Careers'
-import { getRole, roles, internship, internshipDetails, aboutCompany, applicationsOpen, type RoleKey } from '../../data/careers'
+import { getRole, roles, internship, internshipDetails, aboutCompany, isApplicationsOpen, type RoleKey } from '../../data/careers'
 import { SITE } from '../../data/site'
 
 const H2: React.FC<{ children: React.ReactNode }> = ({ children }) => (
@@ -15,7 +15,7 @@ const H2: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 /**
  * One page per internship (careers spec): Google for Jobs only reads JobPosting
  * markup on a page that describes a single job. The markup is dropped when
- * `applicationsOpen` is false, since expired jobs must not stay marked up.
+ * applications are closed, since expired jobs must not stay marked up.
  */
 const RolePage: React.FC<{ id: RoleKey }> = ({ id }) => {
   const r = getRole(id)
@@ -38,7 +38,7 @@ const RolePage: React.FC<{ id: RoleKey }> = ({ id }) => {
 
   return (
     <div className="overflow-x-hidden">
-      <SEO title={r.seoTitle} description={r.seoDescription} jsonLd={applicationsOpen ? [jobPosting] : []} />
+      <SEO title={r.seoTitle} description={r.seoDescription} jsonLd={isApplicationsOpen() ? [jobPosting] : []} />
       <PageHero
         pill="Internship · 100% remote"
         title={r.title}

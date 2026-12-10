@@ -120,6 +120,9 @@ function columnsFor(sheetName) {
   return columnsFor('contact');
 }
 
+// Internship applications close at 11 December 2026, 12:00 AM India time (same as the website).
+var CAREERS_CLOSE = new Date('2026-12-11T00:00:00+05:30');
+
 function doPost(e) {
   var lock = LockService.getScriptLock();
   try {
@@ -135,6 +138,9 @@ function doPost(e) {
 
     // 2. Careers: server-side checks + save the resume before writing the row
     if (sheetName === 'careers') {
+      if (new Date() >= CAREERS_CLOSE) {
+        return json({ result: 'error', error: 'Applications are closed.' });
+      }
       if (data.fullTimeAvailable && data.fullTimeAvailable !== 'Yes') {
         return json({ result: 'error', error: 'Full-time availability is required for this internship.' });
       }

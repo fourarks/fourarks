@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Loader2, ArrowRight, Check, Upload, FileText, X } from 'lucide-react'
 import {
-  roles, getRole, type RoleKey, STATUS_OPTIONS, GRAD_YEARS, SKILL_OPTIONS, SOURCE_OPTIONS, THANK_YOU, internship,
+  roles, getRole, type RoleKey, STATUS_OPTIONS, GRAD_YEARS, SKILL_OPTIONS, SOURCE_OPTIONS, THANK_YOU, internship, isApplicationsOpen,
 } from '../../data/careers'
 import { SITE } from '../../data/site'
 import { useMounted } from '../../lib/hydration'
@@ -64,7 +64,7 @@ const toBase64 = (file: File) =>
     r.readAsDataURL(file)
   })
 
-export function ApplicationForm({ initialRole }: { initialRole?: RoleKey }) {
+export function ApplicationForm({ initialRole, onClosed }: { initialRole?: RoleKey; onClosed?: () => void }) {
   const mounted = useMounted()
   const [f, setF] = useState<Form>(() => empty(initialRole))
   const [resume, setResume] = useState<File | null>(null)
@@ -127,6 +127,7 @@ export function ApplicationForm({ initialRole }: { initialRole?: RoleKey }) {
 
   const submit = async (ev: React.FormEvent) => {
     ev.preventDefault()
+    if (!isApplicationsOpen()) return onClosed?.() // the deadline passed while the page was open
     if (f.fullTime === 'No') return
     if (!validate()) {
       requestAnimationFrame(() => document.querySelector('#apply [role=alert]')?.closest('label,div,fieldset')?.scrollIntoView({ behavior: 'smooth', block: 'center' }))

@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowUp, ArrowUpRight, MessageCircle, X } from 'lucide-react';
 import { BUSINESS_TYPES, whatsappLink } from '../../data/site';
-import { applicationsOpen } from '../../data/careers';
+import { closesLabel, isApplicationsOpen } from '../../data/careers';
 import { isPhone, submitLead } from '../../lib/submitLead';
 import { lastProblem, proveHuman } from './turnstile';
 
@@ -35,9 +35,11 @@ const TOPICS: { label: string; reply: string; pages: PageLink[]; enquire?: boole
   },
   {
     label: 'Internships',
-    reply: applicationsOpen
-      ? 'Our internships are 100% remote and open to students and fresh graduates across India. 4ARKS never charges a fee.'
-      : 'Internship applications are closed right now. The careers page will show new openings.',
+    get reply() {
+      return isApplicationsOpen()
+        ? `Our internships are 100% remote and open to students and fresh graduates across India. Applications close on ${closesLabel}. 4ARKS never charges a fee.`
+        : 'Applications for this batch are closed. Every applicant will get an email update. Round 2 is a task submission and Round 3 is an online or offline interview.';
+    },
     pages: [{ path: '/careers', label: 'See internships' }],
   },
 ];

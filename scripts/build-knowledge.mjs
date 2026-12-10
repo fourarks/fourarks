@@ -54,7 +54,7 @@ function faqsFrom(head) {
 }
 
 export function writeKnowledge({ root, heads, data }) {
-  const { SITE, products, solutions, industries, roles, internshipDetails, applicationsOpen, customProcess, handover } = data;
+  const { SITE, products, solutions, industries, roles, internshipDetails, customProcess, handover } = data;
   const details = {};
   const labels = {
     '/': 'Home', '/apps': 'All apps', '/custom': 'Custom software', '/growth': 'Growth services', '/industries': 'Industries',
@@ -75,7 +75,7 @@ export function writeKnowledge({ root, heads, data }) {
     labels[i.route] = i.name;
     details[i.route] = [i.sub, `Custom software: ${i.custom.items.join(', ')}.`, `Growth: ${i.growth.items.join(', ')}.`];
   }
-  const jobs = applicationsOpen ? 'Applications are open.' : 'Applications are currently CLOSED.';
+  const jobs = 'Applications for this batch close on 11 December 2026 at 12:00 AM IST, and the form closes by itself then. After that, every applicant gets an email update. Round 2 is a task submission and Round 3 is an online or offline interview.';
   details['/careers'] = [jobs, `Roles: ${roles.map((r) => r.title).join(', ')}.`, internshipDetails.map(([k, v]) => `${k}: ${v}.`).join(' ')];
   for (const r of roles) {
     labels[r.route] = r.title;
