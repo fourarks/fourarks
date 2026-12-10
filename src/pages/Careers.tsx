@@ -5,7 +5,7 @@ import SEO from '../components/SEO'
 import PageHero from '../components/site/PageHero'
 import { Reveal, SectionHeader, FAQSection } from '../components/site/primitives'
 import { ApplicationForm } from '../components/careers/ApplicationForm'
-import { ApplicationsClosed, Countdown, useApplicationsOpen } from '../components/careers/Deadline'
+import { ApplicationsClosed, ApplyButton, Countdown, useApplicationsOpen } from '../components/careers/Deadline'
 import { landing, roles } from '../data/careers'
 
 const whyIcons = [Rocket, Users, TrendingUp, MapPin, Award]
@@ -33,6 +33,11 @@ export const ApplySection: React.FC<{ initialRole?: (typeof roles)[number]['key'
   )
 }
 
+const RolesHeader: React.FC = () => {
+  const [open] = useApplicationsOpen()
+  return <SectionHeader pill={open ? 'Open Roles' : 'Roles'} title={open ? 'Open internships' : 'Internship roles'} className="mb-10" />
+}
+
 /** Countdown under the hero while applications are open. */
 const DeadlineBanner: React.FC = () => {
   const [open] = useApplicationsOpen()
@@ -56,7 +61,7 @@ const CareersPage: React.FC = () => (
       lead={landing.lead}
       actions={
         <>
-          <a href="#apply" className="fa-btn fa-btn-dark">Apply Now <ArrowRight size={15} /></a>
+          <ApplyButton />
           <a href="#internships" className="fa-btn fa-btn-light">See open internships</a>
         </>
       }
@@ -75,7 +80,7 @@ const CareersPage: React.FC = () => (
     {/* Open internships */}
     <section id="internships" className="fa-section !pt-10 scroll-mt-24">
       <div className="fa-container">
-        <SectionHeader pill="Open Roles" title="Open internships" className="mb-10" />
+        <RolesHeader />
         <Reveal>
           <div className="fa-card overflow-hidden">
             <div className="hidden md:grid grid-cols-[1.6fr_1fr_1fr_auto] gap-4 px-7 py-4 text-[11px] uppercase tracking-[0.14em] text-dark/40 border-b border-dark/[0.06]">

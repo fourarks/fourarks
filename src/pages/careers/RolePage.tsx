@@ -5,12 +5,26 @@ import SEO from '../../components/SEO'
 import PageHero from '../../components/site/PageHero'
 import { Reveal } from '../../components/site/primitives'
 import { ApplySection } from '../Careers'
+import { ApplyButton, useApplicationsOpen } from '../../components/careers/Deadline'
 import { getRole, roles, internship, internshipDetails, aboutCompany, isApplicationsOpen, type RoleKey } from '../../data/careers'
 import { SITE } from '../../data/site'
 
 const H2: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <h2 className="font-display text-[26px] tracking-[-0.03em] text-dark">{children}</h2>
 )
+
+const HowToApply: React.FC<{ text: string }> = ({ text }) => {
+  const [open] = useApplicationsOpen()
+  return (
+    <>
+      <H2>{open ? 'How to apply' : 'Applications closed'}</H2>
+      <p className="mt-3 text-[16px] leading-relaxed text-dark/75">
+        {open ? text : 'Applications for this batch closed on 11 December 2026. Every applicant will get an email update. Round 2 is a task submission and Round 3 is an online or offline interview.'}
+      </p>
+      <ApplyButton className="mt-5" />
+    </>
+  )
+}
 
 /**
  * One page per internship (careers spec): Google for Jobs only reads JobPosting
@@ -45,7 +59,7 @@ const RolePage: React.FC<{ id: RoleKey }> = ({ id }) => {
         lead="Internship · Full-time · 100% remote (anywhere in India)"
         actions={
           <>
-            <a href="#apply" className="fa-btn fa-btn-dark">Apply Now <ArrowRight size={15} /></a>
+            <ApplyButton />
             <Link to="/careers" className="fa-btn fa-btn-light"><ArrowLeft size={14} /> All internships</Link>
           </>
         }
@@ -107,9 +121,7 @@ const RolePage: React.FC<{ id: RoleKey }> = ({ id }) => {
           </Reveal>
 
           <Reveal>
-            <H2>How to apply</H2>
-            <p className="mt-3 text-[16px] leading-relaxed text-dark/75">{r.howToApply}</p>
-            <a href="#apply" className="mt-5 fa-btn fa-btn-dark">Apply Now <ArrowRight size={15} /></a>
+            <HowToApply text={r.howToApply} />
           </Reveal>
 
           <Reveal>

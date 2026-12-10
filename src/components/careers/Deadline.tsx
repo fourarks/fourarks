@@ -100,3 +100,13 @@ export const ApplicationsClosed: React.FC = () => (
     </Link>
   </div>
 )
+
+/** "Apply Now" while open; once closed it points to the next-steps message instead. */
+export const ApplyButton: React.FC<{ className?: string }> = ({ className = '' }) => {
+  const [open] = useApplicationsOpen()
+  return (
+    <a href="#apply" className={`fa-btn fa-btn-dark ${className}`}>
+      {open ? 'Apply Now' : 'Applications closed: see next steps'} <ArrowRight size={15} />
+    </a>
+  )
+}
